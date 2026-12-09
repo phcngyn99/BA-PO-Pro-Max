@@ -25,6 +25,12 @@ for p in files:
                 if props.get('decision') and props['decision'] not in ('proposed','approved','superseded'):errors.append(f'Invalid decision: {p}')
                 if props.get('delivery') and props['delivery'] not in ('not checked','missing','partial','implemented','verified'):errors.append(f'Invalid delivery: {p}')
                 (examples if props.get('example') else reals).setdefault(p.parent,set()).add(p)
+                body=re.search(r'^(Decision(?: status)?|Status):\s*([A-Za-z]+)',text,re.M)
+                if body:
+                    key='decision' if body.group(1).startswith('Decision') else 'status'
+                    want=str(props.get(key,'')).lower()
+                    got=body.group(2).lower()
+                    if want and want!=got:errors.append(f'Status mismatch in {p.relative_to(root)}: frontmatter {key}={want}, body says {got}')
         except Exception as e:errors.append(f'YAML error {p}: {e}')
     for target in re.findall(r'\[\[([^\]]+)\]\]',text):
         if not resolve(target):errors.append(f'Broken link in {p.relative_to(root)}: {target}')
