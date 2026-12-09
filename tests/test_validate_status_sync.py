@@ -226,6 +226,91 @@ Rule: a distinct note with an extending ID.
         result = self.run_validator()
         self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
 
+    def test_pending_marker_with_approved_rule_fails(self):
+        self.write(
+            "rules/RULE-090.md",
+            """---
+id: "RULE-090"
+title: "Approved owner"
+type: "rule"
+decision: "approved"
+delivery: "not checked"
+tags: ["spec/rule"]
+---
+
+# RULE-090 — Approved owner
+
+Decision: approved
+Rule: the owning rule is approved but values.yaml still says pending.
+""",
+        )
+        self.write(
+            "values.yaml",
+            "grace_period_minutes: 15   # owning rule RULE-090 pending confirmation\n",
+        )
+        result = self.run_validator()
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn("Pending marker", result.stdout + result.stderr)
+
+    def test_pending_marker_with_proposed_rule_passes(self):
+        self.write(
+            "rules/RULE-091.md",
+            """---
+id: "RULE-091"
+title: "Proposed owner"
+type: "rule"
+decision: "proposed"
+delivery: "not checked"
+tags: ["spec/rule"]
+---
+
+# RULE-091 — Proposed owner
+
+Decision: proposed
+Rule: the owning rule is proposed, so a pending marker is legitimate.
+""",
+        )
+        self.write(
+            "values.yaml",
+            "grace_period_minutes: 15   # owning rule RULE-091 pending confirmation\n",
+        )
+        result = self.run_validator()
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+
+    def test_historical_pending_prose_passes(self):
+        self.write(
+            "rules/RULE-092.md",
+            """---
+id: "RULE-092"
+title: "Approved owner"
+type: "rule"
+decision: "approved"
+delivery: "not checked"
+tags: ["spec/rule"]
+---
+
+# RULE-092 — Approved owner
+
+Decision: approved
+Rule: sample rule text.
+""",
+        )
+        self.write(
+            "values.yaml",
+            "grace_period_minutes: 15   # supersedes the pending approach from RULE-092 (now approved)\n",
+        )
+        result = self.run_validator()
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+
+    def test_pending_marker_names_unknown_rule_fails(self):
+        self.write(
+            "values.yaml",
+            "grace_period_minutes: 15   # owning rule RULE-999 pending confirmation\n",
+        )
+        result = self.run_validator()
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn("unknown rule ID", result.stdout + result.stderr)
+
     def test_illegal_question_status_fails(self):
         self.write(
             "questions/Q-096.md",

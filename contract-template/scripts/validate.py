@@ -49,6 +49,17 @@ for p in files:
         except Exception as e:errors.append(f'YAML error {p}: {e}')
     for target in re.findall(r'\[\[([^\]]+)\]\]',text):
         if not resolve(target):errors.append(f'Broken link in {p.relative_to(root)}: {target}')
+vpath=root/'values.yaml'
+if vpath.is_file():
+    for line in vpath.read_text().splitlines():
+        m=re.search(r'#.*?\b(RULE-\w+)\s+(?:is\s+)?pending\b|#.*?\bpending\s+(?:on|for)\s+(RULE-\w+)\b',line,re.I)
+        if m:
+            rid=(m.group(1) or m.group(2)).upper()
+            owner=ids.get(rid)
+            if owner and (root/owner).is_file():
+                oprops=load_yaml((root/owner).read_text().split('---\n',2)[1])
+                if oprops.get('decision')=='approved':errors.append(f'Pending marker not reconciled in {vpath.relative_to(root)}: entry still says pending for {rid}, which is approved')
+            else:errors.append(f'Pending marker names unknown rule ID {rid} in {vpath.relative_to(root)}')
 for p in list(root.glob('*.yaml'))+list(root.rglob('*.base')):
     try:load_yaml(p.read_text())
     except Exception as e:errors.append(f'YAML error {p}: {e}')
