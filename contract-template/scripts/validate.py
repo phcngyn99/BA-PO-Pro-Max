@@ -24,6 +24,7 @@ for p in files:
                 if not props.get('type') or not props.get('title'):errors.append(f'Missing metadata: {p}')
                 if props.get('decision') and props['decision'] not in ('proposed','approved','superseded'):errors.append(f'Invalid decision: {p}')
                 if props.get('delivery') and props['delivery'] not in ('not checked','missing','partial','implemented','verified'):errors.append(f'Invalid delivery: {p}')
+                if props.get('type')=='question' and props.get('status') and props['status'] not in ('open','deferred','resolved'):errors.append(f'Invalid status: {p}')
                 (examples if props.get('example') else reals).setdefault(p.parent,set()).add(p)
                 related=props.get('related')
                 if related:
