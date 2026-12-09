@@ -165,6 +165,30 @@ Status: open. Affects: Q-001 -> Q-002
         result = self.run_validator()
         self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
 
+    def test_self_link_in_related_fails(self):
+        self.write(
+            "rules/RULE-092.md",
+            """---
+id: "RULE-092"
+title: "Self link"
+type: "rule"
+decision: "approved"
+delivery: "not checked"
+related: ["[[RULE-092]]", "[[RULE-001]]"]
+tags: ["spec/rule"]
+---
+
+# RULE-092 — Self link
+
+Decision: approved
+Rule: a rule that links to itself in Related.
+""",
+        )
+        result = self.run_validator()
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn("Self-link", result.stdout + result.stderr)
+        self.assertIn("RULE-092", result.stdout + result.stderr)
+
     def test_rule_decision_mismatch_fails(self):
         self.write(
             "rules/RULE-091.md",

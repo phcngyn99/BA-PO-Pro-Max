@@ -25,6 +25,10 @@ for p in files:
                 if props.get('decision') and props['decision'] not in ('proposed','approved','superseded'):errors.append(f'Invalid decision: {p}')
                 if props.get('delivery') and props['delivery'] not in ('not checked','missing','partial','implemented','verified'):errors.append(f'Invalid delivery: {p}')
                 (examples if props.get('example') else reals).setdefault(p.parent,set()).add(p)
+                related=props.get('related')
+                if related:
+                    for link in (related if isinstance(related,list) else [related]):
+                        if p.stem in str(link):errors.append(f'Self-link in {p.relative_to(root)}: {link}')
                 body=None
                 for line in text.splitlines():
                     m=re.match(r'^(Decision(?: status)?|Status):\s*(.+)$',line)
