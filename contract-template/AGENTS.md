@@ -28,7 +28,7 @@ This folder is the shared product specification for humans and AI agents. The ow
 
 ## Maintain during discussion
 
-- Record explicit decisions as approved; recommendations as proposed; unresolved choices as open questions. Do not treat questions, examples, or silence as approval.
+- Record explicit decisions as approved; recommendations as proposed; unresolved choices as open questions. Do not treat questions, examples, or silence as approval. An assumption is never recorded as approved: assumptions, owner statements not yet confirmed, and agent inferences are recorded as proposed with their source named, or kept in conversation when short-lived.
 - Direct human edits are intended input. Keep clear approved edits; flag ambiguous or conflicting edits without inventing approval or authorship.
 - Use stable IDs: TERM-*, ENT-*, REL-*, STATE-*, RULE-*, FLOW-*, Q-*. Never reuse IDs. For a replacement, retain the old ID as superseded and link its replacement.
 - Define each fact once in its owning file. Reference its ID elsewhere. Follow affected references after a change, including manuals, code, and tests; report remaining work.

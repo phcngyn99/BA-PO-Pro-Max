@@ -6,6 +6,7 @@ A reusable product-contract workspace for collaborative business analysis with h
 
 - An Obsidian-ready Markdown vault with flat YAML properties and stable IDs.
 - A project-root skill at .agents/skills/product-contract/ for guided discovery, concrete examples and recommended A/B/C choices. OpenCode and other .agents-compatible hosts discover it automatically; other agents can load it by pointer.
+- Framework-driven discovery inside that skill: the agent reconstructs what is already known before asking, adapts each question to the current knowledge gap, detects contradictions between decisions, verifies shared understanding with restatements and concrete examples before recording approval, and stops when the agreed scope is sufficiently understood — asking only what genuinely needs a human decision.
 - Terms, entities, relationships, states, rules, flows and questions.
 - Bases tables for rules/questions and a file-backed Canvas example.
 - Agent instructions for authority, direct edits, proposals, approval, superseded decisions and implementation evidence.
