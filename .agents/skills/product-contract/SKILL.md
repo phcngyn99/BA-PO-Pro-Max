@@ -51,7 +51,9 @@ When a contract does not exist and the user requests product definition, copy th
 
 ## Questions
 
-- One primary question at a time unless the human requests a batch. A turn contains exactly one question. A permission request (for example, asking to inspect code) is not a discovery question — give it its own turn when needed.
+- One primary question at a time: a turn contains exactly one question, unless the human explicitly requests a batch.
+- Prefer one shared rule to repeated page-specific questions where the behavior is genuinely the same; do not extend a narrow exception to unrelated cases.
+- A permission request (for example, asking to inspect code) is not a discovery question — give it its own turn when needed.
 - For behavior questions: actor, current activity, initial condition, page or workflow when known (proposed activity for a blank project), concrete example, and the observable outcome of each option.
 - A/B/C choices with the recommendation first and its trade-off, only when realistic alternatives exist — and only after the need is understood. Choices never restrict: a free-text alternative is always available. If selectable-input widgets are available and useful, use them; otherwise present the same choices in chat.
 - A preselected option or silence is never approval. When the human does not understand, explain the current flow with an example before repeating the decision.

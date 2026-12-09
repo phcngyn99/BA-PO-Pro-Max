@@ -1,7 +1,7 @@
 # Design: framework-driven product discovery for the product-contract skill
 
 Date: 2026-12-09
-Status: draft — awaiting Captain's design approval. No skill, contract, or script changes are made in this commit (Section 20 of the request).
+Status: approved (Captain confirmed 2026-12-09). This commit contains the design document only; skill and contract changes were made after approval on the same branch.
 
 ## 1. Objective (restated)
 
@@ -212,7 +212,7 @@ Evaluation runs in sandbox vaults with the controller playing the human. After i
 
 ## 16. Behavioral evaluation report (live run, 2026-12-09)
 
-Environment: fresh sandbox provisioned from this branch (`~/Downloads/ba-po-eval`), opencode TUI session driven by the controller playing the human. Seven conversation rounds across all five planned scenarios.
+Environment: a fresh sandbox provisioned outside the repository from this branch, opencode TUI session driven by the controller playing the human. Seven conversation rounds across the five scenarios of the implementation plan's Task 8 (the design Section 13 list and the plan Task 8 list differ by two entries; the run followed the plan).
 
 | # | Scenario | Result | Evidence |
 |---|---|---|---|
