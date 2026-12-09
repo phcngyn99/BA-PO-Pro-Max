@@ -59,3 +59,5 @@ You approve the decisions. Implementation needs separate authorization.
 [MIT](LICENSE) — free to use, modify, and share, including commercially. Keep the copyright and permission notice. Provided without warranty.
 
 The contract vault's Obsidian conventions (wikilinks, properties, Bases views, Canvas) follow the patterns documented in [obsidianmd/obsidian-skills](https://github.com/obsidianmd/obsidian-skills).
+
+The interview questions follow [ASD-STE100](https://github.com/phcngyn99/ASD-STE100)-style precision for English and [ASD-STV100](https://github.com/phcngyn99/ASD-STV100) for Vietnamese — the communication standards that keep every question unambiguous.
