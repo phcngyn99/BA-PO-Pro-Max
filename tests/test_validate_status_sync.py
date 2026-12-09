@@ -277,6 +277,40 @@ Rule: the owning rule is proposed, so a pending marker is legitimate.
         result = self.run_validator()
         self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
 
+    def test_historical_pending_prose_passes(self):
+        self.write(
+            "rules/RULE-092.md",
+            """---
+id: "RULE-092"
+title: "Approved owner"
+type: "rule"
+decision: "approved"
+delivery: "not checked"
+tags: ["spec/rule"]
+---
+
+# RULE-092 — Approved owner
+
+Decision: approved
+Rule: sample rule text.
+""",
+        )
+        self.write(
+            "values.yaml",
+            "grace_period_minutes: 15   # supersedes the pending approach from RULE-092 (now approved)\n",
+        )
+        result = self.run_validator()
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+
+    def test_pending_marker_names_unknown_rule_fails(self):
+        self.write(
+            "values.yaml",
+            "grace_period_minutes: 15   # owning rule RULE-999 pending confirmation\n",
+        )
+        result = self.run_validator()
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn("unknown rule ID", result.stdout + result.stderr)
+
     def test_illegal_question_status_fails(self):
         self.write(
             "questions/Q-096.md",
