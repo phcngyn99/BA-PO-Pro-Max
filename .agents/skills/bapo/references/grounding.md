@@ -28,7 +28,7 @@ Asymmetry rule: the human remembers the conversation; the agent reconstructs con
 
 | Signal | Interpretation |
 |---|---|
-| Factual answer | evidence for the gap investigated — not approval of any behavior. A factual statement of the owner's current practice may be recorded as observed (unconfirmed); approving it requires an explicit keep-it confirmation |
+| Factual answer | evidence for the gap investigated — not approval of any behavior. A factual statement of the owner's current practice may be recorded as observed (unconfirmed); approving it requires an explicit keep-it confirmation. The split: statements about what IS record as observed; statements about what SHOULD be record as proposed (the skill's recording table agrees) |
 | "Yes" | binds to the exact scope of the question that asked it; if that scope was a proposed decision, confirmation is complete for that scope only |
 | Silence, or picking a default without comment | never approval; proceed with the topic as open, or ask the pending decision question explicitly |
 | Correction of the agent's statement | accept immediately; run the recovery procedure below |
