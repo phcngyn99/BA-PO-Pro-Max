@@ -1,0 +1,107 @@
+"""Tests for the status-sync check in validate.py: frontmatter vs body status."""
+import shutil
+import subprocess
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+
+REPO = Path(__file__).resolve().parent.parent
+TEMPLATE = REPO / "contract-template"
+
+QUESTION = """---
+id: "{qid}"
+title: "{title}"
+type: "question"
+status: "{fm_status}"
+tags: ["spec/question"]
+---
+
+# {qid} — {title}
+
+Affects: none
+Question: {question}
+Status: {body_status}
+"""
+
+RULE = """---
+id: "{rid}"
+title: "Sample rule"
+type: "rule"
+decision: "{fm_decision}"
+delivery: "not checked"
+tags: ["spec/rule"]
+---
+
+# {rid} — Sample rule
+
+Decision: {body_decision}
+Delivery: not checked
+Rule: sample rule text.
+"""
+
+
+class TestStatusSync(unittest.TestCase):
+    def setUp(self):
+        self.tmp = Path(tempfile.mkdtemp(prefix="validate-status-sync-"))
+        self.addCleanup(shutil.rmtree, self.tmp, ignore_errors=True)
+        self.vault = self.tmp / "contract"
+        shutil.copytree(TEMPLATE, self.vault, ignore=shutil.ignore_patterns(".DS_Store", "__pycache__", ".obsidian"))
+        for note in self.vault.rglob("*.md"):
+            text = note.read_text(encoding="utf-8")
+            if "example: true" in text:
+                note.write_text(text.replace("example: true\n", ""), encoding="utf-8")
+
+    def run_validator(self):
+        return subprocess.run(
+            [sys.executable, str(self.vault / "scripts" / "validate.py")],
+            capture_output=True, text=True,
+        )
+
+    def write(self, relpath, text):
+        path = self.vault / relpath
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(text, encoding="utf-8")
+        return path
+
+    def test_question_frontmatter_lagging_body_fails(self):
+        self.write(
+            "questions/Q-090.md",
+            QUESTION.format(qid="Q-090", title="Sample question", fm_status="open",
+                            body_status="resolved", question="Sample question text."),
+        )
+        result = self.run_validator()
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn("Q-090", result.stdout + result.stderr)
+        self.assertIn("status mismatch", (result.stdout + result.stderr).lower())
+
+    def test_rule_decision_sync_passes(self):
+        self.write(
+            "rules/RULE-090.md",
+            RULE.format(rid="RULE-090", fm_decision="approved", body_decision="approved (owner confirmed)"),
+        )
+        result = self.run_validator()
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+
+    def test_note_without_body_status_line_passes(self):
+        self.write(
+            "questions/Q-091.md",
+            """---
+id: "Q-091"
+title: "No body status"
+type: "question"
+status: "open"
+tags: ["spec/question"]
+---
+
+# Q-091 — No body status
+
+Question: a question whose body carries no status line.
+""",
+        )
+        result = self.run_validator()
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+
+
+if __name__ == "__main__":
+    unittest.main()
