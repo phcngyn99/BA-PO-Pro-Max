@@ -4,10 +4,10 @@ This folder is the shared product specification for humans and AI agents. The ow
 
 ## Choose the workflow
 
-- For new product definition, continuing requirements discussions, or changes to agreed behavior, read [the product-contract skill](skills/product-contract/SKILL.md) and use it alongside this maintenance contract.
+- For new product definition, continuing requirements discussions, or changes to agreed behavior, read [the product-contract skill](../.agents/skills/product-contract/SKILL.md) and use it alongside this maintenance contract.
 - For implementation or testing requests, read the relevant approved notes and follow repository instructions. Do not restart full brainstorming; clarify only gaps that materially affect the requested work.
-- A missing contract alone does not trigger discovery. The user's task must involve product definition. In a new project, the root AGENTS.md should point here; if contract/ is absent but contract-template/ exists, read the template's AGENTS.md and local skill to initialize it safely.
-- The nested skill is loaded explicitly through this instruction; automatic installed-skill discovery is not assumed.
+- A missing contract alone does not trigger discovery. The user's task must involve product definition. In a new project, the root AGENTS.md should point here; if contract/ is absent but contract-template/ exists, read the template's AGENTS.md and the project-root skill at `.agents/skills/product-contract/SKILL.md` to initialize it safely.
+- Agents discover the skill automatically from the project root `.agents/skills/` path where the host supports it (for example OpenCode); otherwise it is loaded explicitly through this instruction.
 
 ## Read and resolve
 
