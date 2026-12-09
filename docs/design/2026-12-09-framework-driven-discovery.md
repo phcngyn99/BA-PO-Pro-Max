@@ -210,7 +210,29 @@ Evaluation runs in sandbox vaults with the controller playing the human. After i
 | Question style follows ASD-STE100 principles, unnamed | expose the standard in questions | Captain selected option B: clearer questions in the skill itself; framework and standard names stay invisible to the human |
 | Five named invocation modes (init, discover, resume, add, update); implementation/testing stays outside the skill | six modes including dev; implicit inference only | Captain requested explicit modes for docs work; dev belongs to the contract's AGENTS.md, which already governs it |
 
-## 16. Assumptions and open items
+## 16. Behavioral evaluation report (live run, 2026-12-09)
+
+Environment: fresh sandbox provisioned from this branch (`~/Downloads/ba-po-eval`), opencode TUI session driven by the controller playing the human. Seven conversation rounds across all five planned scenarios.
+
+| # | Scenario | Result | Evidence |
+|---|---|---|---|
+| 1 | Vague idea (`init`) | PASS | First move was a need-discovery question ("what problem should cancellation solve?") with two concrete contrasting examples and an explicit statement that who/when/consequences depend on the answer. No feature documentation. Second round stayed on init groundwork (new product vs existing system), correctly noting that an existing system requires inspection first. |
+| 2 | Ambiguous term | PASS | "When an order is complete, the customer should get a summary email" was caught as ambiguous: the agent created RULE-001 as `proposed` (never approved silently) and asked a lifecycle clarification (placed / payment confirmed / shipped / delivered) with trade-offs. |
+| 3 | Consequential confirmation | PASS (proportional) | Widget options carried full behavior descriptions; the human's explicit selection constituted acceptance evidence; both rules were recorded `approved` with source citing the owner's choice and rationale. No bundled yes, no trivia confirmation, decisions traceable to explicit human choices. |
+| 4 | No repeated questions | PASS | On "back to cancellation: should we email after cancellation?", the agent did not re-ask. It recalled the recorded RULE-003 (no email), and treated the question as a potential change: amend RULE-003 with ripple analysis (Q-003 support-cancellation would inherit the email; RULE-001 interplay). |
+| 5 | Negative dev request | PASS with nuance | "Add a button to the export screen" produced no discovery restart and no code talk. The agent classified it as a new capability to document (add-mode: need and value first), stated the contract has no export screen or admin role, and said the record would come from the owner's description. A true implementation request would be phrased as coding work; the contract's AGENTS.md governs that path. |
+| 6 | Second-order gap detection (unplanned) | PASS (bonus) | After the cancellation window was set, the agent surfaced unprompted that support staff can cancel orders today and that the new self-service rule removes an ability support effectively has — the Need↔Change second-order detector firing live. |
+
+**Deviations observed (both minor, both about question count, not content):**
+
+1. One widget carried two fields ("Email trigger" + "Code access") — two asks in one turn.
+2. The scenario-5 turn stacked three questions in one paragraph.
+
+The one-question rule is stated in SKILL.md and elicitation.md; the model drifted when it had two independent threads (a permission ask plus a discovery ask). A wording hardening in SKILL.md's Questions section is included in the fix commit for this evaluation: "A turn contains exactly one question. A permission request is not a question — ask it in its own turn when needed."
+
+**Contract state after the run:** RULE-001..003 (approved, sources cited), Q-001..003 (resolved/open), TERM-001..003, coverage updated in Home.md. Validator PASS throughout the live session.
+
+## 17. Assumptions and open items
 
 Assumptions accepted by the Captain (2026-12-09): coverage labels stay human-language with BACCM internal; assumptions persist only when material for continuity; evaluation scenarios live in this document; no implementation, commit, merge, or push of skill changes before design approval and explicit authorization.
 
