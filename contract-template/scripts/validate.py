@@ -1,0 +1,42 @@
+"""Validate specification structure, not business behavior. Requires Python 3 and Ruby YAML."""
+from pathlib import Path
+import json,re,subprocess,sys
+root=Path(__file__).resolve().parent.parent
+files=list(root.rglob('*.md'));targets={p.relative_to(root).with_suffix('').as_posix():p for p in files}
+ids={};errors=[]
+def load_yaml(text):
+    return json.loads(subprocess.check_output(['ruby','-ryaml','-rjson','-e','puts JSON.generate(YAML.safe_load(STDIN.read, permitted_classes: [], aliases: false))'],input=text,text=True))
+def resolve(target):
+    target=target.split('|')[0].split('#')[0].replace('\\','/').strip()
+    if not target:return True
+    if (root/target).is_file() or target in targets:return True
+    return sum(p.stem==target for p in files)==1
+for p in files:
+    text=p.read_text()
+    if text.startswith('---\n'):
+        try:
+            props=load_yaml(text.split('---\n',2)[1]);id=props.get('id')
+            if id:
+                if id in ids:errors.append(f'Duplicate ID {id}')
+                ids[id]=p
+                if p.stem!=id:errors.append(f'ID/filename mismatch: {p}')
+                if not props.get('type') or not props.get('title'):errors.append(f'Missing metadata: {p}')
+                if props.get('decision') and props['decision'] not in ('proposed','approved','superseded'):errors.append(f'Invalid decision: {p}')
+                if props.get('delivery') and props['delivery'] not in ('not checked','missing','partial','implemented','verified'):errors.append(f'Invalid delivery: {p}')
+        except Exception as e:errors.append(f'YAML error {p}: {e}')
+    for target in re.findall(r'\[\[([^\]]+)\]\]',text):
+        if not resolve(target):errors.append(f'Broken link in {p.relative_to(root)}: {target}')
+for p in list(root.glob('*.yaml'))+list(root.rglob('*.base')):
+    try:load_yaml(p.read_text())
+    except Exception as e:errors.append(f'YAML error {p}: {e}')
+for p in root.rglob('*.canvas'):
+    c=json.loads(p.read_text());nodes=c.get('nodes',[]);edges=c.get('edges',[])
+    all_ids=[x['id'] for x in nodes+edges];node_ids={x['id'] for x in nodes}
+    if len(all_ids)!=len(set(all_ids)):errors.append(f'Duplicate Canvas IDs: {p}')
+    for n in nodes:
+        if n['type']=='file' and not (root/n['file']).is_file():errors.append(f'Canvas missing file: {n}')
+    for e in edges:
+        if e['fromNode'] not in node_ids or e['toNode'] not in node_ids:errors.append(f'Canvas dangling edge: {e}')
+if errors:
+    print('\n'.join(errors));sys.exit(1)
+print(f'PASS: {len(ids)} unique specification IDs; YAML, wikilinks and Canvas references resolve in {root.name}.')

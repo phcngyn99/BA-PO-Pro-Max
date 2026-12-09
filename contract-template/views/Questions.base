@@ -1,0 +1,13 @@
+filters:
+  and:
+    - 'file.ext == "md"'
+    - 'type == "question"'
+views:
+  - type: table
+    name: Unresolved
+    filters: 'status != "resolved"'
+    order: [file.name, title, status]
+  - type: table
+    name: Resolved
+    filters: 'status == "resolved"'
+    order: [file.name, title, status]
