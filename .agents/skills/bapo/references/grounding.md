@@ -45,7 +45,9 @@ Asymmetry rule: the human remembers the conversation; the agent reconstructs con
 
 ## Proportional thresholds
 
-Explicit confirmation is required when:
+Understanding and authorization are distinct. A clear, explicit decision by the authorized owner already supplies approval for its exact scope: acknowledge or restate it accurately and record it without demanding a second yes. For example, “Allow customers to cancel before picking starts” is a direct decision; “Customers sometimes cancel orders” is a factual report. If intent, authority, meaning, or conflict remains material, clarify before approval. An agent-generated proposal or interpretation still needs the owner's confirmation. A direct instruction to replace a named old rule can resolve that conflict; otherwise surface the competing rules.
+
+Explicit confirmation is required for an unresolved interpretation or proposal when:
 
 - A consequential product decision is being established (it changes behavior or correctness).
 - Plausible interpretations of the answer produce different behavior.
@@ -53,7 +55,7 @@ Explicit confirmation is required when:
 - A new decision contradicts an approved requirement.
 - A material assumption affects product correctness.
 
-Recording rule that accompanies the thresholds: a decision is written as `approved` only after the human's explicit confirmation has arrived. The turn that asks for confirmation leaves the note `proposed` — frontmatter and body agree at every write. Everything else proceeds on positive evidence. In particular: a relevant next answer already proves the previous question was understood — re-confirming it is wasted effort. Grounding effort scales with ambiguity, impact, and the cost of getting it wrong: a consequential rule gets a restatement plus example; a naming preference gets acknowledgment and the next question.
+Recording rule that accompanies the thresholds: a decision is written as `approved` only after the authorized human's explicit decision or confirmation has arrived. The turn that asks for confirmation leaves the note `proposed` — frontmatter and body agree at every write. Everything else proceeds on positive evidence. In particular: a relevant next answer provides evidence that the previous question was understood; do not re-confirm without material ambiguity or conflicting evidence. Grounding effort scales with ambiguity, impact, and the cost of getting it wrong: a consequential rule gets a restatement plus example; a naming preference gets acknowledgment and the next question.
 
 ## Misunderstanding recovery
 

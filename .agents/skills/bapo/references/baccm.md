@@ -16,7 +16,7 @@ Quoted from the BABOK Guide v3 (IIBA):
 ## Interdependency rules
 
 - All six are equally necessary. None is primary. Each concept is defined through the other five; a concept is not understood until the others are.
-- A shift in understanding one concept forces re-evaluation of the other five. When a decision lands on one concept, check the other five for ripple effects before closing the topic.
+- A shift in understanding one concept forces re-evaluation of the other five. When a decision lands on one concept, check the other five for ripple effects before closing the topic. This is an internal relevance review, not an instruction to re-interview every concept. Reuse unaffected confirmed knowledge; only material gaps become question candidates.
 - Need and solution are inseparable: a proposed solution without a stated need is a guess; a stated need without a candidate solution direction is incomplete.
 - Value is always value to a specific stakeholder in a specific context. The same solution can add value for one stakeholder and remove it for another.
 - Completed solutions become part of the context: every change creates new needs by eroding or enhancing the value of what exists today.

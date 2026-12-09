@@ -31,3 +31,15 @@ See the [BAPO skill](../.agents/skills/bapo/SKILL.md). [[AGENTS]] selects this w
 ## Start a project
 
 Copy this folder as contract/ in the target project. The example ID notes illustrate structure only; replace them and update their references as actual product decisions are defined. Keep local app state out of version control.
+
+## Current discovery handoff
+
+Template placeholders only; fill from the actual discussion. Do not infer approval or readiness from this section's existence.
+
+- Current scope and intended next activity: not established.
+- Outcome and reason (sufficiently understood, paused, or awaiting evidence): not established.
+- Applicable decisions and affected IDs: not established.
+- Remaining gaps and blockers: not established.
+- Next evidence source/action and reason to resume: not established.
+
+Reuse applicable confirmed knowledge. Review changed assumptions and dependencies without restarting the full product interview.
