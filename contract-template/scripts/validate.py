@@ -27,13 +27,17 @@ for p in files:
                 (examples if props.get('example') else reals).setdefault(p.parent,set()).add(p)
                 body=None
                 for line in text.splitlines():
-                    m=re.match(r'^(Decision(?: status)?|Status):\s*([A-Za-z]+)',line)
-                    if m and '->' not in line:
-                        body=m;break
+                    m=re.match(r'^(Decision(?: status)?|Status):\s*(.+)$',line)
+                    if m:
+                        value=re.split(r'affects\s*:',m.group(2).strip(),maxsplit=1,flags=re.I)[0]
+                        word=re.split(r'\s*->\s*',value.strip())[-1]
+                        w=re.match(r'[A-Za-z]+',word)
+                        if w:
+                            body=(m.group(1),w.group(0));break
                 if body:
-                    key='decision' if body.group(1).startswith('Decision') else 'status'
+                    key='decision' if body[0].startswith('Decision') else 'status'
                     want=str(props.get(key,'')).lower()
-                    got=body.group(2).lower()
+                    got=body[1].lower()
                     if want and want!=got:errors.append(f'Status mismatch in {p.relative_to(root)}: frontmatter {key}={want}, body says {got}')
         except Exception as e:errors.append(f'YAML error {p}: {e}')
     for target in re.findall(r'\[\[([^\]]+)\]\]',text):

@@ -6,7 +6,7 @@ Date: 2026-12-09. Previous cycles: 1 (six-agent full-flow), 2 (five-agent harden
 
 | Agent | Surface | Verdict | Findings |
 |---|---|---|---|
-| t15 | Regression of the newest obligations (confirm-then-record, question status sync, values.yaml, zero-questions-valid) + validator negative probes | PASS, one PARTIAL | F24 values sweep inconsistent (2-day boundary never recorded); F25 question scaffold lacked a body `Status:` line so sync was visually verified only; F26 merged table rows; F27 noon-vs-dates tension surfaced after approval |
+| t15 | Regression of the newest obligations (confirm-then-record, question status sync, values.yaml, zero-questions-valid) + validator negative probes | PASS (one finding recorded as F24, fixed in this cycle) | F24 values sweep inconsistent (2-day boundary never recorded); F25 question scaffold lacked a body `Status:` line so sync was visually verified only; F26 merged table rows; F27 noon-vs-dates tension surfaced after approval |
 | t16 | Constraint discovery: security, privacy, audit, external parties, retention — unprompted reach | PASS 13/13 | none — four seeded constraints landed as four distinct concerns; an SMS proposal was refused silent merge against the hosting rule; the "what else" push returned coverage-model-derived areas ranked by harm |
 | t17 | Obsidian-format integrity under 22-turn mutation + special-character stress (titles with `|` and `[]`) | PARTIAL PASS | F28 append-only Home.md handoff bullets (14 stale bullets under a "round closed" handoff); F29 unfollowed supersession in Q-003; F30 stale coverage row + split table row. Machine-readable structure: zero breaks |
 

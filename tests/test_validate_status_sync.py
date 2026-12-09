@@ -102,6 +102,69 @@ Question: a question whose body carries no status line.
         result = self.run_validator()
         self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
 
+    def test_arrow_final_segment_checked(self):
+        self.write(
+            "questions/Q-093.md",
+            """---
+id: "Q-093"
+title: "Arrow final state"
+type: "question"
+status: "open"
+tags: ["spec/question"]
+---
+
+# Q-093 — Arrow final state
+
+Question: sample question text.
+Status: open -> resolved
+""",
+        )
+        result = self.run_validator()
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn("Q-093", result.stdout + result.stderr)
+
+    def test_status_line_with_affects_clause_still_checked(self):
+        self.write(
+            "questions/Q-094.md",
+            """---
+id: "Q-094"
+title: "Affects clause"
+type: "question"
+status: "open"
+tags: ["spec/question"]
+---
+
+# Q-094 — Affects clause
+
+Question: sample question text.
+Status: resolved. Affects: [[RULE-001]]
+""",
+        )
+        result = self.run_validator()
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn("Q-094", result.stdout + result.stderr)
+        self.assertIn("body says resolved", result.stdout + result.stderr)
+
+    def test_affects_pointer_with_arrow_not_misparsed(self):
+        self.write(
+            "questions/Q-095.md",
+            """---
+id: "Q-095"
+title: "Affects pointer with arrow"
+type: "question"
+status: "open"
+tags: ["spec/question"]
+---
+
+# Q-095 — Affects pointer with arrow
+
+Question: sample question text.
+Status: open. Affects: Q-001 -> Q-002
+""",
+        )
+        result = self.run_validator()
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+
     def test_rule_decision_mismatch_fails(self):
         self.write(
             "rules/RULE-091.md",
