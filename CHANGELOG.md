@@ -31,3 +31,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 - README restructured; project name set to BA PO ProMax (hyphens dropped): modes table, session flow, honest working principles; repository and agent rules retitled.
 - Skill hardened against the findings of the six-agent behavioral campaign (approval timing, challenge precedence, one decision per turn, terminology reconciliation, invisibility in visible thinking text, coverage reconciliation). See docs/eval/.
+
+### Changed
+
+- Skill hardened against the findings of the six-agent + five-agent behavioral campaigns: approval written only after explicit confirmation, frontmatter/body status sync, challenge poses precedence questions, one decision per turn with explicit parking, terminology reconciled before recording, invisibility extended to visible thinking text, coverage rows reconciled with state changes. Reports: docs/eval/.
