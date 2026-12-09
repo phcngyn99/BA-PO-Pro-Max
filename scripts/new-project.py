@@ -24,7 +24,7 @@ do not restart full brainstorming.
 """
 
 
-def refuse(target: Path, reason: str) -> None:
+def refuse(reason: str) -> None:
     print(f"Refusing: {reason}", file=sys.stderr)
     print("Nothing was changed.", file=sys.stderr)
     sys.exit(1)
@@ -40,31 +40,49 @@ def main() -> None:
     contract_dst = target / "contract"
     agents_dst = target / ".agents"
 
+    if target.exists() and not target.is_dir():
+        refuse(f"{target} exists and is not a directory")
     if contract_dst.exists():
-        refuse(target, f"{contract_dst} already exists")
+        refuse(f"{contract_dst} already exists")
     if agents_dst.exists():
-        refuse(target, f"{agents_dst} already exists")
+        refuse(f"{agents_dst} already exists")
 
     agents_md = target / "AGENTS.md"
-    append_pointer = agents_md.exists() and "product-contract/SKILL.md" not in agents_md.read_text()
+    MARKER = "product-contract/SKILL.md"
+    if agents_md.exists():
+        existing = agents_md.read_text(encoding="utf-8")
+        if MARKER in existing:
+            pointer_state = "already-present"
+        else:
+            pointer_state = "append"
+    else:
+        pointer_state = "create"
+        existing = None
 
     if args.dry_run:
         print(f"Would create {contract_dst} (from {TEMPLATE_CONTRACT})")
         print(f"Would create {agents_dst} (from {TEMPLATE_AGENTS})")
-        print(f"Would {'append pointer to' if append_pointer else 'create'} {agents_md}")
+        if pointer_state == "append":
+            print(f"Would append pointer to {agents_md}")
+        elif pointer_state == "create":
+            print(f"Would create {agents_md}")
+        else:
+            print(f"Pointer already present in {agents_md}")
         return
 
     target.mkdir(parents=True, exist_ok=True)
     shutil.copytree(TEMPLATE_CONTRACT, contract_dst, ignore=IGNORE)
     shutil.copytree(TEMPLATE_AGENTS, agents_dst, ignore=IGNORE)
 
-    if append_pointer:
-        with agents_md.open("a") as f:
+    if pointer_state == "append":
+        with agents_md.open("a", encoding="utf-8") as f:
             f.write(POINTER)
         print(f"Appended pointer to {agents_md}")
-    else:
-        agents_md.write_text(POINTER.lstrip())
+    elif pointer_state == "create":
+        agents_md.write_text(POINTER.lstrip(), encoding="utf-8")
         print(f"Created {agents_md}")
+    else:
+        print(f"Pointer already present in {agents_md}")
 
     print(f"Created {contract_dst}")
     print(f"Created {agents_dst}")
