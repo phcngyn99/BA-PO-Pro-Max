@@ -277,6 +277,30 @@ Rule: the owning rule is proposed, so a pending marker is legitimate.
         result = self.run_validator()
         self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
 
+    def test_body_related_self_link_fails(self):
+        self.write(
+            "rules/RULE-093.md",
+            """---
+id: "RULE-093"
+title: "Body self link"
+type: "rule"
+decision: "approved"
+delivery: "not checked"
+related: ["[[RULE-001]]"]
+tags: ["spec/rule"]
+---
+
+# RULE-093 — Body self link
+
+Decision: approved
+Rule: a rule whose body Related line links to itself.
+Related: [[RULE-093]], [[RULE-001]]
+""",
+        )
+        result = self.run_validator()
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn("Self-link", result.stdout + result.stderr)
+
     def test_historical_pending_prose_passes(self):
         self.write(
             "rules/RULE-092.md",
