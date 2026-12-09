@@ -1,32 +1,62 @@
-# BA-PO-Pro-Max
+# bapo
 
-A reusable product-contract workspace for collaborative business analysis with humans and AI agents. Discuss the product, make explicit decisions, and retain a linked specification that a fresh agent can understand without previous chat history.
+*Formerly BA-PO-Pro-Max.*
 
-## What is included
+A reusable product-contract workspace for collaborative business analysis between a human and AI agents. You describe the product; the agent interviews you like an experienced business analyst, verifies that you both mean the same thing, and records every confirmed decision in a linked specification a fresh agent can pick up without your chat history.
 
-- An Obsidian-ready Markdown vault with flat YAML properties and stable IDs.
-- A project-root skill at .agents/skills/bapo/ (BAPO) for guided discovery, concrete examples and recommended A/B/C choices. OpenCode and other .agents-compatible hosts discover it automatically; other agents can load it by pointer.
-- Framework-driven discovery inside that skill: the agent reconstructs what is already known before asking, adapts each question to the current knowledge gap, detects contradictions between decisions, verifies shared understanding with restatements and concrete examples before recording approval, and stops when the agreed scope is sufficiently understood — asking only what genuinely needs a human decision.
-- Terms, entities, relationships, states, rules, flows and questions.
-- Bases tables for rules/questions and a file-backed Canvas example.
-- Agent instructions for authority, direct edits, proposals, approval, superseded decisions and implementation evidence.
-- A structural validator for IDs, YAML, wikilinks and Canvas targets.
+## The five modes
 
-## Use in a new project
+Invoke the skill by name and mode. Any agent that reads the contract's pointer can run it.
 
-From this repository, run:
+| Mode | When to use it | What the agent does |
+|---|---|---|
+| `bapo init` | New product | Creates the contract from the template; establishes problem, users, outcome and scope before any behavior detail |
+| `bapo discover` | Existing product, weak documentation | Inspects implementation, tests and manuals; reconstructs observed behavior; asks you to confirm what was intended |
+| `bapo resume` | Fresh agent, contract exists | Reads coverage and open questions; continues exactly where the last discussion stopped |
+| `bapo add` | New feature | Establishes the need and value first; then the affected stakeholders, entities, rules and flows |
+| `bapo update` | Requirement change | Locates the requirement, asks the reason for the change, supersedes the old decision with its history preserved |
+
+Implementation and testing requests never trigger discovery — the agent reads the approved contract notes and clarifies only what blocks the work.
+
+## How a session works
+
+1. **Prepare** — the agent reads the contract's coverage, open questions and relevant evidence before asking anything. It never asks what is already answered.
+2. **Scan** — it checks the current scope against a structured model of need, stakeholders, value, change, solution and context, looking for gaps and contradictions.
+3. **Ask** — one decision per turn, with a concrete scenario and, when alternatives are real, labeled choices with a recommendation and its trade-off.
+4. **Verify** — consequential decisions get a restatement and a concrete example before anything is recorded. Your silence or a default pick is never approval.
+5. **Record** — confirmed knowledge lands in its authoritative note with a stable ID, its source, and links to everything it affects. Superseded decisions keep their history.
+6. **Close** — discovery ends when the agreed scope is sufficiently understood: an honest report of what is agreed, what is deferred, and what remains open.
+
+The frameworks behind this method stay invisible. You talk about your product; the agent handles the methodology.
+
+## What is in the box
+
+- `contract-template/` — an Obsidian-ready vault: terms, entities, relationships, states, rules, flows and questions, each note with flat YAML properties and a stable ID, plus Bases tables and a Canvas map.
+- `.agents/skills/bapo/` — the discovery skill: a lean workflow plus three reference files carrying the methodology. OpenCode and other `.agents`-compatible hosts discover it automatically; other agents load it by pointer.
+- `scripts/new-project.py` — one-command project provisioning, with `--dry-run` and overwrite protection.
+- `scripts/validate.py` — structural validator for IDs, YAML properties, wikilinks and Canvas targets. It also fails when a template placeholder survives beside real notes, so leftovers cannot hide in a live contract.
+- `tests/` — the provisioning and validator test suite.
+- `docs/` — the design record and behavioral test reports.
+
+## Quick start
 
 ```bash
 python3 scripts/new-project.py /path/to/your-project
 ```
 
-This creates the project directory with a `contract/` copy of contract-template/, a project-root `.agents/` copy of the skill, and a pointer in the project's AGENTS.md. It refuses to overwrite an existing `contract/` or `.agents/`, and supports `--dry-run` to preview the planned actions.
+This creates the project with a `contract/` copy of the template, the skill at the project root, and a pointer in the project's `AGENTS.md`. It refuses to overwrite an existing `contract/` or `.agents/`.
+
+Then tell your agent, inside the new project:
+
+> Read contract/AGENTS.md and follow the BAPO skill at .agents/skills/bapo/SKILL.md. Help me define this product. My idea is: ...
+
+Open `contract/` as an Obsidian vault if you want visual navigation; the files work without Obsidian running.
 
 ### Manual setup
 
-1. Copy contract-template/ from this repository into your project's contract/ folder. Do not overwrite an existing contract.
-2. Copy .agents/ from this repository to your project's root. Do not overwrite an existing `.agents/` folder; if one exists, merge only if it does not already contain `skills/bapo/`.
-3. Add this pointer to the project's root AGENTS.md, preserving its other instructions (the marker is the skill path line, so the pointer is not added twice):
+1. Copy `contract-template/` into your project as `contract/`. Do not overwrite an existing contract.
+2. Copy `.agents/` to your project's root. If one exists, merge only if it does not already contain `skills/bapo/`.
+3. Add this pointer to the project's root `AGENTS.md` (the marker is the skill path line, so re-running the flow never duplicates it):
 
 ```markdown
 For product definition and requirement changes, read contract/AGENTS.md
@@ -35,59 +65,41 @@ For development or testing, read the relevant approved contract notes;
 do not restart full brainstorming.
 ```
 
-4. Ask your agent:
+## Validate
 
-> Read contract/AGENTS.md and follow the BAPO skill at .agents/skills/bapo/SKILL.md. Help me define this product through business-analysis discussions. My idea is: ...
+Requires Python 3 and Ruby's standard YAML library; no packages.
 
-5. Open contract/ as an Obsidian vault and start at Home.md if you want visual navigation. AI agents can use the files without Obsidian running.
+```bash
+python3 contract-template/scripts/validate.py   # on the template
+python3 contract/scripts/validate.py            # inside a project
+```
 
-Template ID notes are examples, not approved requirements. Replace or remove illustrative content and repair references as real definitions are added. The agent records each explicit answer, tracks discovery coverage in Home.md, and leaves continuation links for future agents.
+The validator checks document structure, never business correctness. Run it after structural edits.
+
+## Working principles
+
+- Start with the problem, the people and the outcome — never with screens.
+- Read existing evidence before asking about implemented behavior; observed behavior is not approved behavior.
+- Never infer approval from silence, a skipped question, or a default choice.
+- Keep reviewed, open, deferred and inapplicable areas visible in the coverage table.
+- Documentation approval does not authorize coding, commits, deployment or application tests.
+
+## Updating an existing project
+
+Treat each project's contract as its own specification. Review template improvements before applying them; never overwrite project decisions with fresh examples or wholesale template copies. Term substitution and rule enforcement are deliberate acts, not automatic ones.
 
 ## Repository layout
 
 ```text
-AGENTS.md
-.agents/
-  skills/bapo/SKILL.md
-contract-template/
-  AGENTS.md
-  Home.md
-  terms/
-  domain/
-  rules/
-  flows/
-  questions/
-  views/
-  scripts/validate.py
+AGENTS.md                     rules for agents working on this repository
+.agents/skills/bapo/          the skill (SKILL.md + references/)
+contract-template/            the vault template (Home.md, terms/, domain/, rules/,
+                              flows/, questions/, views/, scripts/validate.py)
+scripts/new-project.py        project provisioning
+tests/                        provisioning and validator tests
+docs/design/                  design records
+docs/eval/                    behavioral test reports
 CHANGELOG.md
-scripts/new-project.py
-tests/
 ```
 
-Root glossary.md, domain.md, rules.md and flows.md inside the template are navigation indexes. Notes own their definitions. glossary.yaml is a compatibility pointer; values.yaml owns confirmed shared values.
-
-## Validate
-
-Requires Python 3 and Ruby with its standard YAML library; no Python packages required.
-
-```bash
-python3 contract-template/scripts/validate.py
-```
-
-After copying into a project:
-
-```bash
-python3 contract/scripts/validate.py
-```
-
-The validator checks document structure, not business correctness or application behavior. It also fails when an `example: true` template note remains in a folder that contains real notes, so leftover placeholders cannot hide in a live contract. Obsidian core Bases and Canvas provide optional views; no Sync, Publish or community plugins are required.
-
-## Working principles
-
-Start with purpose and users. Review scope, terms, data relationships, workflows, rules, recovery and relevant operational constraints. Ask focused questions with concrete examples and recommended choices; selectable widgets depend on the host, so text choices are a supported fallback.
-
-Read existing evidence before asking about implemented behavior. Never infer approval from silence or a default choice. Keep reviewed, open, deferred and inapplicable discovery areas visible. Documentation approval does not automatically authorize coding, commits, deployment or application tests.
-
-## Updating an existing project
-
-Treat each project's contract as its own specification. Review template improvements before applying them; never overwrite project decisions with fresh examples or wholesale template copies. Shared-term substitution and business-rule enforcement are not automatic.
+Inside the template, the root `glossary.md`, `domain.md`, `rules.md` and `flows.md` are navigation indexes; the ID notes own their definitions. `glossary.yaml` is a compatibility pointer; `values.yaml` owns confirmed shared values.
