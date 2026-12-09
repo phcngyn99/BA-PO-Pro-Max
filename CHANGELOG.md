@@ -29,5 +29,5 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Changed
 
-- README restructured for the bapo rename: modes table, session flow, honest working principles; repository and agent rules retitled.
+- README restructured; project name set to BA PO ProMax (hyphens dropped): modes table, session flow, honest working principles; repository and agent rules retitled.
 - Skill hardened against the findings of the six-agent behavioral campaign (approval timing, challenge precedence, one decision per turn, terminology reconciliation, invisibility in visible thinking text, coverage reconciliation). See docs/eval/.

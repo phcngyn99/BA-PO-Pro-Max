@@ -1,6 +1,6 @@
-# bapo
+# BA PO ProMax
 
-*Formerly BA-PO-Pro-Max.*
+Project name: **BA PO ProMax**. The skill this repo ships is called **bapo** (Business Analyst / Product Owner) — invoked as `bapo init`, `bapo add`, `bapo update`.
 
 A reusable product-contract workspace for collaborative business analysis between a human and AI agents. You describe the product; the agent interviews you like an experienced business analyst, verifies that you both mean the same thing, and records every confirmed decision in a linked specification a fresh agent can pick up without your chat history.
 
