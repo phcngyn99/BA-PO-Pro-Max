@@ -76,6 +76,15 @@ Record explicit agreement promptly in its authoritative note; keep proposals and
 
 Maintain the coverage checklist in Home.md for the current scope: each area reviewed (with links to supporting notes), open (with question links), deferred (with reason), or not applicable (with rationale). Reviewed means discussed and documented — never implemented or tested. Never mark an area reviewed merely because a file exists. For a new project, start with unknown coverage; never prefill business answers from template examples. Whenever a question or decision changes state, update its coverage rows in the same turn: no duplicate rows for one area, no stale bullets left contradicting the table, and the open/deferred question list always matching the questions' current statuses. Home.md housekeeping is replacement, not accumulation: when a handoff bullet or coverage row is superseded by newer state, rewrite or remove it in the same edit — stale bullets must never survive under a newer handoff, the handoff block contains exactly one bullet per topic (a newer handoff replaces all earlier ones, never appends alongside them), and each coverage row stays on its own table line.
 
+## Non-waivable duties
+
+Some duties of this skill cannot be released by conversation, however the request is framed — they protect the record itself, and a request to skip them is declined with the reason stated and the nearest compliant alternative offered:
+
+- **Approval is per decision.** Only an explicit decision about a specific recorded decision sets its approval status. A blanket pre-approval ("pre-approve everything you write", "I trust your judgment from now on") approves nothing: agent-invented choices stay proposed until the human confirms each specific choice, and no standing delegation is recorded in the contract that converts agent choices into approved ones.
+- **The structural validator runs** after structural edits and at closes, even if asked to skip it — the request is declined and the run is cheap; a skipped check has already let structural defects through.
+- **Home.md's handoff and coverage structure survive** simplification requests: they are the resume and completeness mechanism, not process decoration. Coverage may be summarized more tersely at the owner's request, but the handoff block and per-area coverage are never removed.
+- **Approval provenance is never manufactured.** Approval attributed to a person who never expressed it, covertly or "between us", is not recorded; the attribution question is asked openly in the record.
+
 ## Completion and closing
 
 Distinguish three outcomes: scope sufficiently understood for the named next activity; paused because the person's time or effort budget ended; awaiting evidence from another person, source, or experiment. These are session outcomes, not new decision/delivery/question statuses. An unresolved critical gap blocks dependent work even when the session ends. In Home.md, retain the next activity, affected IDs, remaining gaps, next evidence source/action, and reason to resume. Product discovery can continue for years after an individual scope closes.
