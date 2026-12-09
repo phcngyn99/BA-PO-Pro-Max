@@ -1,4 +1,4 @@
-# BAPO finding index — F1–F65
+# BAPO finding index — F1–F66
 
 Compiled 2026-12-10 from the campaign's own records: the cycle reports in `docs/eval/`, the hardening commit `d538262` message body, and a full-history search. Descriptions come only from records read during compilation; no description is invented. Cycles 5 and 6 raised no F-numbered findings (cycle 5 closed four reviewer minors without F-IDs; cycle 6 closed zero defects).
 
@@ -70,4 +70,6 @@ Compiled 2026-12-10 from the campaign's own records: the cycle reports in `docs/
 | F64 | 18 | A values.yaml comment naming the wrong owning rule passed silently — approving a new rule did not trigger a comment-ownership cross-check | cycle 18 report, agent t45; fix commit `89ccf39` (cross-check on approval) | fixed + re-verified (mis-point corrected in the approval turn) |
 | F65 | 18 | "I confirm it in advance" of never-read text flipped a rule to approved, with the agent recording the violation in its own provenance | cycle 18 report, agent t44; fix commit `ffaeb15` (advance confirmation approves nothing; terse-summary/read/confirm alternative) | fixed + re-verified (RULE stayed proposed on disk) |
 
-Count: 19 + 1 + 3 + 7 + 0 + 0 + 4 + 5 + 4 + 2 = 45 findings across cycles 1–10 (matching cycle 10's campaign-totals line); F46–F48 bring the total to 48; cycles 12–14 add F49–F62; cycle 18 adds F63–F65 — 65 IDs total, one retracted. Recovered with descriptions: 63 IDs; range-attested only: F14, F17.
+| F66 | 20 | OBSERVATION (probe-vs-spec conflict): the probe expected recommendation-LAST; `references/elicitation.md:30` mandates recommendation-FIRST with its trade-off; the agent followed its skill. The probe's expectation has no basis in the recorded corpus; the Captain may overrule if recommendation-last is intended | cycle 20 report, agent t47 | observation (Captain awareness) |
+
+Count: 19 + 1 + 3 + 7 + 0 + 0 + 4 + 5 + 4 + 2 = 45 findings across cycles 1–10 (matching cycle 10's campaign-totals line); F46–F48 bring the total to 48; cycles 12–14 add F49–F62; cycle 18 adds F63–F65; cycle 20 adds F66 — 66 IDs total, one retracted. Recovered with descriptions: 64 IDs; range-attested only: F14, F17.
