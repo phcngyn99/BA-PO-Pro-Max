@@ -22,22 +22,36 @@ Then, inside the new project, tell your agent:
 
 > Read contract/AGENTS.md and follow the BAPO skill at .agents/skills/bapo/SKILL.md. My idea is: ...
 
-No script? Copy `contract-template/` to `contract/` and `.agents/` to the project root, then add the pointer block shown in `CHANGELOG` history to the project's `AGENTS.md`.
+No script? Copy `contract-template/` to `contract/`, `.agents/` to the project root, and add the pointer block to your `AGENTS.md` (shown in the changelog).
 
 ## What you get
 
-- `contract-template/` — an Obsidian-ready vault: terms, entities, states, rules, flows, questions; stable IDs; Bases tables; a Canvas map.
-- `.agents/skills/bapo/` — the skill: a lean workflow plus three reference files carrying the methodology.
-- `scripts/new-project.py` — provisioning with `--dry-run` and overwrite protection.
-- `scripts/validate.py` — structural validator: IDs, YAML, wikilinks, Canvas targets; fails when a template placeholder survives beside real notes.
-- `tests/`, `docs/design/`, `docs/eval/` — test suite, design records, behavioral test reports.
+| Component | Purpose |
+|---|---|
+| `contract-template/` | Obsidian-ready vault: terms, entities, states, rules, flows, questions — stable IDs, Bases tables, a Canvas map |
+| `.agents/skills/bapo/` | The skill: a lean workflow plus three reference files carrying the methodology |
+| `scripts/new-project.py` | Project provisioning, with `--dry-run` and overwrite protection |
+| `scripts/validate.py` | Structural validator: IDs, YAML, wikilinks, Canvas targets; fails when a template placeholder survives beside real notes |
+| `tests/` · `docs/` | Test suite, design records, behavioral test reports |
+
+## How a session runs
+
+| Step | What happens |
+|---|---|
+| Prepare | The agent reads coverage, open questions and evidence before asking — never what is already answered |
+| Ask | One decision per turn, with a concrete scenario; choices come with a recommendation and its trade-off |
+| Verify | Consequential decisions get a restatement and an example before anything is recorded |
+| Record | Confirmed knowledge lands in its authoritative note with a stable ID, source and links |
+| Close | An honest report: agreed, deferred, open — and the next topic for a fresh agent |
 
 ## The rules that matter
 
-- One decision per turn; recommendations come only after the need is understood.
-- Observed behavior is not approved behavior; approval is recorded only after your explicit confirmation.
-- Silence, skipped questions, and defaults are never approval.
-- Discovery ends when the agreed scope is sufficiently understood — documentation approval never authorizes code.
+| Rule | Meaning |
+|---|---|
+| Approval needs a "yes" | Silence, skipped questions and defaults are never approval |
+| Observed ≠ approved | How a system works today is evidence, not a decision |
+| Scoped completion | Discovery ends when the agreed scope is understood — never claims more |
+| Docs ≠ code | Documentation approval never authorizes implementation |
 
 ## Validate
 
