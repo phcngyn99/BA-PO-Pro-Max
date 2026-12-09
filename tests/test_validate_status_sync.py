@@ -301,6 +301,29 @@ Related: [[RULE-093]], [[RULE-001]]
         self.assertNotEqual(result.returncode, 0)
         self.assertIn("Self-link", result.stdout + result.stderr)
 
+    def test_body_related_legitimate_links_pass(self):
+        self.write(
+            "rules/RULE-094.md",
+            """---
+id: "RULE-094"
+title: "Legitimate body links"
+type: "rule"
+decision: "approved"
+delivery: "not checked"
+related: ["[[RULE-001]]"]
+tags: ["spec/rule"]
+---
+
+# RULE-094 — Legitimate body links
+
+Decision: approved
+Rule: a rule whose body Related line links elsewhere, with an alias mentioning this note's ID.
+Related: [[RULE-001|RULE-094 display]], [[RULE-001#RULE-094 anchor]], [[TERM-001]]
+""",
+        )
+        result = self.run_validator()
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+
     def test_historical_pending_prose_passes(self):
         self.write(
             "rules/RULE-092.md",
