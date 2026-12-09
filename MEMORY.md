@@ -1,0 +1,5 @@
+# MEMORY
+
+## Current goal
+
+- 2026-12-09 — Relocate the product-contract skill to `.agents/skills/product-contract/`, add `scripts/new-project.py` provisioning with tests, retarget all references, add `CHANGELOG.md`. Steps: (1) skill moved and self-reference updated, (2) in-vault references retargeted, validator PASS, (3) repo rules updated, (4) script + 5 unittest cases green, (5) README updated, (6) changelog added, (7) end-to-end provisioning verified. Plan: `docs/plans/2026-12-09-agents-skills-relocation.md`.
