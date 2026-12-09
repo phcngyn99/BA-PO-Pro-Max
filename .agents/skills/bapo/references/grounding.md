@@ -32,7 +32,7 @@ Asymmetry rule: the human remembers the conversation; the agent reconstructs con
 | "Yes" | binds to the exact scope of the question that asked it; if that scope was a proposed decision, confirmation is complete for that scope only |
 | Silence, or picking a default without comment | never approval; proceed with the topic as open, or ask the pending decision question explicitly |
 | Correction of the agent's statement | accept immediately; run the recovery procedure below |
-| "You decide" / delegation | treat as delegation of a recommendation; record the outcome as `proposed` with source "delegated to agent" — the human can still override |
+| "You decide" / delegation | the human delegated the *choice*, not approval. Decide, then record the outcome as `proposed` with source "delegated to agent" — and state it is awaiting their confirmation. It becomes `approved` only when the human confirms the specific choice. Delegation of one decision never covers later decisions |
 | "Let's decide later" | record a question with `status: deferred` and the reason; do not keep asking |
 
 ## The five mechanisms
