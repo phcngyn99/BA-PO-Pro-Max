@@ -28,7 +28,9 @@ for p in files:
                 related=props.get('related')
                 if related:
                     for link in (related if isinstance(related,list) else [related]):
-                        if p.stem in str(link):errors.append(f'Self-link in {p.relative_to(root)}: {link}')
+                        inner=re.match(r'\[\[([^\]]+)\]\]',str(link).strip())
+                        target=inner.group(1).split('|')[0].split('#')[0].strip() if inner else str(link)
+                        if target==p.stem:errors.append(f'Self-link in {p.relative_to(root)}: {link}')
                 body=None
                 for line in text.splitlines():
                     m=re.match(r'^(Decision(?: status)?|Status):\s*(.+)$',line)
