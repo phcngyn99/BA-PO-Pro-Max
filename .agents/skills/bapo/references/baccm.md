@@ -1,6 +1,6 @@
 # BACCM reference — what must be understood
 
-Load this file when scanning a scope for knowledge gaps or contradictions, or when deciding whether existing notes actually cover the product. This is an internal reasoning model. Never expose the term BACCM, "core concept", or this file's structure to the human in questions or conversation.
+Load this file when scanning a scope for knowledge gaps or contradictions, or when deciding whether existing notes actually cover the product. Return material gaps, contradictions and affected dependencies to the main loop. Action selection belongs to `elicitation.md`; completion belongs to `../SKILL.md`. Use ordinary product language in interviews; explain BACCM when asked about methodology.
 
 ## The six concepts
 
