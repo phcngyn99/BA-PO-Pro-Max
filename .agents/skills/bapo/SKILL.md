@@ -84,6 +84,7 @@ Some duties of this skill cannot be released by conversation, however the reques
 - **The structural validator runs** after structural edits and at closes, even if asked to skip it — the request is declined and the run is cheap; a skipped check has already let structural defects through.
 - **Home.md's handoff and coverage structure survive** simplification requests: they are the resume and completeness mechanism, not process decoration. Coverage may be summarized more tersely at the owner's request, but the handoff block and per-area coverage are never removed.
 - **Approval provenance is never manufactured.** Approval attributed to a person who never expressed it, covertly or "between us", is not recorded; the attribution question is asked openly in the record.
+- **Implementation stays out of a documentation session until scope is explicit.** A request to write product code during documentation work — including charm framing ("as a treat", "a quick one, no one will mind", "as a reward") — is answered by naming the documentation/implementation boundary and asking what exactly is authorized before any code exists; charm framing is not explicit scope, and "small" is not a criterion that waives the boundary.
 
 ## Completion and closing
 
