@@ -19,7 +19,7 @@ This folder is the shared product specification for humans and AI agents. The ow
 
 ## Inspect before asking
 
-- Assume a fresh agent has no prior chat context. Use the local skill to reconstruct product understanding and maintain scope-based discovery coverage in Home.md. Review relevant business-analysis areas systematically; do not repeat documented answers or declare completeness without reviewing remaining gaps.
+- Assume a fresh agent has no prior chat context. Use the product-contract skill at the project root to reconstruct product understanding and maintain scope-based discovery coverage in Home.md. Review relevant business-analysis areas systematically; do not repeat documented answers or declare completeness without reviewing remaining gaps.
 
 - Before asking about behavior in an existing product, inspect the relevant current implementation, handlers, contracts and tests. Use available runtime evidence when needed; identify the checkout/revision and distinguish code inspection from executed verification.
 - For behavior already implemented, briefly describe what it does and ask the owner to confirm keeping it. Do not reopen it as an unexplored design choice or ask questions the implementation already answers.

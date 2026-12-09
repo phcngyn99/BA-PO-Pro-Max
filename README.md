@@ -24,7 +24,7 @@ This creates the project directory with a `contract/` copy of contract-template/
 ### Manual setup
 
 1. Copy contract-template/ from this repository into your project's contract/ folder. Do not overwrite an existing contract.
-2. Copy .agents/ from this repository to your project's root.
+2. Copy .agents/ from this repository to your project's root. Do not overwrite an existing `.agents/` folder; if one exists, merge only if it does not already contain `skills/product-contract/`.
 3. Add this pointer to the project's root AGENTS.md, preserving its other instructions (the marker is the skill path line, so the pointer is not added twice):
 
 ```markdown
@@ -58,6 +58,7 @@ contract-template/
   questions/
   views/
   scripts/validate.py
+CHANGELOG.md
 scripts/new-project.py
 tests/
 ```
