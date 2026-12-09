@@ -25,7 +25,11 @@ for p in files:
                 if props.get('decision') and props['decision'] not in ('proposed','approved','superseded'):errors.append(f'Invalid decision: {p}')
                 if props.get('delivery') and props['delivery'] not in ('not checked','missing','partial','implemented','verified'):errors.append(f'Invalid delivery: {p}')
                 (examples if props.get('example') else reals).setdefault(p.parent,set()).add(p)
-                body=re.search(r'^(Decision(?: status)?|Status):\s*([A-Za-z]+)',text,re.M)
+                body=None
+                for line in text.splitlines():
+                    m=re.match(r'^(Decision(?: status)?|Status):\s*([A-Za-z]+)',line)
+                    if m and '->' not in line:
+                        body=m;break
                 if body:
                     key='decision' if body.group(1).startswith('Decision') else 'status'
                     want=str(props.get(key,'')).lower()

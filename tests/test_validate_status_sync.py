@@ -102,6 +102,36 @@ Question: a question whose body carries no status line.
         result = self.run_validator()
         self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
 
+    def test_rule_decision_mismatch_fails(self):
+        self.write(
+            "rules/RULE-091.md",
+            RULE.format(rid="RULE-091", fm_decision="approved", body_decision="proposed"),
+        )
+        result = self.run_validator()
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn("RULE-091", result.stdout + result.stderr)
+        self.assertIn("status mismatch", (result.stdout + result.stderr).lower())
+
+    def test_transition_arrow_line_tolerated(self):
+        self.write(
+            "questions/Q-092.md",
+            """---
+id: "Q-092"
+title: "Transition line"
+type: "question"
+status: "resolved"
+tags: ["spec/question"]
+---
+
+# Q-092 — Transition line
+
+Question: sample question text.
+Status: open -> resolved
+""",
+        )
+        result = self.run_validator()
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+
 
 if __name__ == "__main__":
     unittest.main()
