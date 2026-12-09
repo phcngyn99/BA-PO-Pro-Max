@@ -10,6 +10,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 - `scripts/new-project.py` provisioning script with unittest coverage.
 - This changelog.
+- Structural check in `scripts/validate.py`: an `example: true` template note left beside real notes in the same folder fails validation as an unreplaced example.
 
 ### Changed
 

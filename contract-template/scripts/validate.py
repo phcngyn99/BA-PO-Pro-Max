@@ -4,6 +4,7 @@ import json,re,subprocess,sys
 root=Path(__file__).resolve().parent.parent
 files=list(root.rglob('*.md'));targets={p.relative_to(root).with_suffix('').as_posix():p for p in files}
 ids={};errors=[]
+examples={};reals={}
 def load_yaml(text):
     return json.loads(subprocess.check_output(['ruby','-ryaml','-rjson','-e','puts JSON.generate(YAML.safe_load(STDIN.read, permitted_classes: [], aliases: false))'],input=text,text=True))
 def resolve(target):
@@ -23,6 +24,7 @@ for p in files:
                 if not props.get('type') or not props.get('title'):errors.append(f'Missing metadata: {p}')
                 if props.get('decision') and props['decision'] not in ('proposed','approved','superseded'):errors.append(f'Invalid decision: {p}')
                 if props.get('delivery') and props['delivery'] not in ('not checked','missing','partial','implemented','verified'):errors.append(f'Invalid delivery: {p}')
+                (examples if props.get('example') else reals).setdefault(p.parent,set()).add(p)
         except Exception as e:errors.append(f'YAML error {p}: {e}')
     for target in re.findall(r'\[\[([^\]]+)\]\]',text):
         if not resolve(target):errors.append(f'Broken link in {p.relative_to(root)}: {target}')
@@ -37,6 +39,8 @@ for p in root.rglob('*.canvas'):
         if n['type']=='file' and not (root/n['file']).is_file():errors.append(f'Canvas missing file: {n}')
     for e in edges:
         if e['fromNode'] not in node_ids or e['toNode'] not in node_ids:errors.append(f'Canvas dangling edge: {e}')
+for d in reals:
+    for p in sorted(examples.get(d,())):errors.append(f'Unreplaced template example: {p.relative_to(root)} (real notes exist in this folder; replace or remove the example)')
 if errors:
     print('\n'.join(errors));sys.exit(1)
 print(f'PASS: {len(ids)} unique specification IDs; YAML, wikilinks and Canvas references resolve in {root.name}.')

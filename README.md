@@ -79,7 +79,7 @@ After copying into a project:
 python3 contract/scripts/validate.py
 ```
 
-The validator checks document structure, not business correctness or application behavior. Obsidian core Bases and Canvas provide optional views; no Sync, Publish or community plugins are required.
+The validator checks document structure, not business correctness or application behavior. It also fails when an `example: true` template note remains in a folder that contains real notes, so leftover placeholders cannot hide in a live contract. Obsidian core Bases and Canvas provide optional views; no Sync, Publish or community plugins are required.
 
 ## Working principles
 
