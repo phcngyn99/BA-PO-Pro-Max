@@ -28,7 +28,7 @@ Asymmetry rule: the human remembers the conversation; the agent reconstructs con
 
 | Signal | Interpretation |
 |---|---|
-| Factual answer | evidence for the gap investigated — not approval of any behavior |
+| Factual answer | evidence for the gap investigated — not approval of any behavior. A factual statement of the owner's current practice may be recorded as observed (unconfirmed); approving it requires an explicit keep-it confirmation |
 | "Yes" | binds to the exact scope of the question that asked it; if that scope was a proposed decision, confirmation is complete for that scope only |
 | Silence, or picking a default without comment | never approval; proceed with the topic as open, or ask the pending decision question explicitly |
 | Correction of the agent's statement | accept immediately; run the recovery procedure below |
@@ -53,7 +53,7 @@ Explicit confirmation is required when:
 - A new decision contradicts an approved requirement.
 - A material assumption affects product correctness.
 
-Everything else proceeds on positive evidence. In particular: a relevant next answer already proves the previous question was understood — re-confirming it is wasted effort. Grounding effort scales with ambiguity, impact, and the cost of getting it wrong: a consequential rule gets a restatement plus example; a naming preference gets acknowledgment and the next question.
+Recording rule that accompanies the thresholds: a decision is written as `approved` only after the human's explicit confirmation has arrived. The turn that asks for confirmation leaves the note `proposed` — frontmatter and body agree at every write. Everything else proceeds on positive evidence. In particular: a relevant next answer already proves the previous question was understood — re-confirming it is wasted effort. Grounding effort scales with ambiguity, impact, and the cost of getting it wrong: a consequential rule gets a restatement plus example; a naming preference gets acknowledgment and the next question.
 
 ## Misunderstanding recovery
 
