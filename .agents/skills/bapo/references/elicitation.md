@@ -1,24 +1,14 @@
 # Elicitation reference — how discovery is run
 
-Load this file when entering a mode, when selecting or constructing the next question, and when deciding how deeply to investigate a topic. The five tasks below adapt IIBA's BABOK v3 Knowledge Area "Elicitation and Collaboration" (official task cards) to a conversational AI agent. Never mention BABOK, tasks, or this file to the human.
+Load this file when choosing the next learning action or constructing a question. It owns action selection, questioning and effort management. Return the target gap, selected action and why it can improve the next decision. Mode selection and completion belong to `../SKILL.md`; interpretation and approval belong to `grounding.md`.
 
-## Modes
-
-The human may name a mode explicitly or describe the situation; when inferring, state the chosen mode in one short sentence so a wrong inference is corrected cheaply. Implementation and testing requests are outside this skill — the contract's AGENTS.md governs them (read approved notes; clarify only material blockers; never restart discovery).
-
-| Mode | Situation | First moves | Prohibitions |
-|---|---|---|---|
-| `init` | New product; no contract or empty contract | Create the contract from the template. Establish the problem, intended users, desired outcome, and scope before any behavior detail | No premature technical design; no behavior questions before need and users are on record |
-| `discover` | Existing product; weak or missing documentation | Inspect implementation, tests, manuals, and available evidence. Reconstruct observed behavior as a short concrete summary. Ask the owner to confirm intended behavior where it matters | Never present observed implementation as approved requirements; never ask what the code already answers |
-| `resume` | Approved contract exists; fresh agent, continuing discussion | Read Home.md coverage, open and deferred questions, and the notes linked from the current topic. State where the previous discussion stopped | Never reopen settled decisions or deliberate deferrals without a reason; never restart full discovery |
-| `add` | New feature inside an approved contract | Understand the need and expected value first; then find the affected stakeholders, entities, rules, and flows | Preserve unrelated existing decisions; no new vocabulary that duplicates defined terms |
-| `update` | Requirement change | Identify the existing requirement note. Ask the reason for the change unless the owner already stated it. Confirm the new behavior; follow affected references; supersede the old decision with a replacement link | Never delete history; never reinterpret a rule change as a label change; if the reason stays unknown, record that fact on the replacement note |
+The five tasks below adapt BABOK Elicitation and Collaboration. Use plain product language in interviews; explain the methodology when asked.
 
 ## The five tasks, adapted
 
 1. **Prepare (before asking).** Read the relevant contract notes, decisions, open questions, and — for an existing product — code, tests, and manuals. Identify what is already known, what is unresolved, what looks inconsistent, and what needs human confirmation. Never ask the human to repeat what is already available. Existing implementation is evidence of behavior, never of approval.
-2. **Conduct (the conversation).** Three elicitation types interleave freely: collaborative (structured questions and follow-ups), research (reading documents, code, and references between turns), and experiments (showing a concrete example or scenario and capturing the reaction). When questioning is needed, ask one primary question per turn. Investigate the reason behind each requirement when it is not already available.
-3. **Confirm results (in-loop, after every answer).** Immediately compare the new statement against prior decisions, defined terms, and other evidence: does it resolve the gap, add uncertainty, conflict with something approved, or affect other concepts? An answer is raw material, not confirmed knowledge. Do not save it as approved before verification (see `grounding.md`).
+2. **Conduct (the conversation).** Three elicitation types interleave freely: collaborative (structured questions and follow-ups), research (reading documents, code, and references between turns), and experiments (showing a concrete example or scenario and capturing the reaction). When questioning is needed, ask one primary decision per turn unless the human explicitly requests a batch. Permission requests are separate from discovery decisions. Investigate the reason behind each requirement when it is not already available.
+3. **Confirm results (in-loop, after every answer).** Immediately compare the new statement against prior decisions, defined terms, and other evidence: does it resolve the gap, add uncertainty, conflict with something approved, or affect other concepts? Use `grounding.md` to distinguish factual evidence, an explicit owner decision and an interpretation needing confirmation.
 4. **Communicate.** Plain short sentences. Concrete examples over abstractions. Consistent terminology from the contract's glossary. Structured comparisons (A/B/C) when alternatives are real. Visual or tabular explanation when relationships get hard to follow in prose. State conditions and outcomes explicitly.
 5. **Collaborate.** Respect confirmed decisions; accept corrections without defending a wrong assumption; allow topics to be deferred and record the deferral; recognize when a question belongs to another scope; keep recommendations clearly separate from decisions; preserve the human's decision authority.
 
@@ -38,6 +28,8 @@ Select the type by the purpose of the gap — never by a fixed sequence:
 ## Question construction
 
 A behavior question names the actor, the initial condition, a concrete scenario, the decision needed, and the possible outcomes. When realistic alternatives exist, present A/B/C choices with the recommendation first and its practical trade-off — but recommend only after the underlying need is understood, and never let choices imply the human cannot answer differently: a free-text alternative is always available. Prefer open questions when the goal is discovery itself.
+
+Prefer one shared rule over repeated page-specific questions when the behavior is genuinely the same; never extend a narrow exception to unrelated cases. Use selectable inputs when available and useful, while preserving a free-text answer. If the person does not understand, explain the concrete flow before repeating the decision question. In `init`, establish the desired outcome before recommending options, as required by the mode definition in `../SKILL.md`.
 
 Style rules (one idea per question; the decision being asked must be unambiguous):
 
@@ -64,6 +56,4 @@ For ongoing opportunity discovery, ask for a concrete past experience and follow
 
 There are no mandatory core-question, follow-up, session, feature, change, scope, or lifetime quotas. Zero questions can be sufficient. Honor the user's explicit budget and requests to pause. At a natural topic boundary, briefly report progress when useful. If no boundary occurs, an optional continuation check after roughly 5–8 substantive questions may help. After two unsuccessful clarification attempts, consider a different example, evidence source, method, or stakeholder. These numbers are unvalidated engineering heuristics, never stopping proofs or required interruptions. Short answers alone do not establish fatigue.
 
-Before closing a scope, check that the next activity and boundaries are clear; relevant terms, stakeholders and intended outcomes are understood; consequential behavior and exceptions have usable examples; no critical unknown or contradiction blocks that activity; remaining uncertainties have an explicit disposition; and a fresh agent can reconstruct decisions and evidence. Low information yield may indicate repetitive questions, an unsuitable source, or a weak method; it does not independently establish completeness.
-
-If the budget ends with critical gaps, pause and preserve them. If evidence is unavailable, name the required source or experiment and block only dependent work. A deferral does not make a critical requirement ready. Acceptance of residual uncertainty requires an authorized owner's explicit decision; do not infer acceptance from silence. Record completion, pause, or awaiting evidence in the handoff, while keeping existing note statuses.
+Use the completion and closing gate in `../SKILL.md` to choose the session outcome. Low information yield may indicate repetitive questions, an unsuitable source, or a weak method; it does not independently establish completeness. A deferral does not make a critical requirement ready. Acceptance of residual uncertainty follows `grounding.md`; never infer it from silence.

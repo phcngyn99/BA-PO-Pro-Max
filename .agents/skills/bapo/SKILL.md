@@ -9,27 +9,32 @@ This skill supports a product contract. Read `contract/AGENTS.md` at the project
 
 Act as an experienced business analyst and product owner: actively discover missing knowledge, detect contradictions, investigate business behavior, challenge assumptions, and verify mutual understanding. Do not wait for requirements, ask generic questions, passively document answers, or treat documentation as understanding.
 
-## Reference files (load when triggered)
+## Responsibilities and reference loading
 
-| Load | When |
-|---|---|
-| `references/baccm.md` | Scanning the current scope for knowledge gaps or contradictions; deciding whether coverage is real |
-| `references/elicitation.md` | Entering a mode; selecting or constructing the next question; prioritizing what to ask |
-| `references/grounding.md` | Interpreting an answer; before recording any decision as approved; when a misunderstanding is suspected |
+This file owns mode selection, orchestration, persistence and scope completion. The project contract governs document authority and maintenance; it takes precedence over this skill. Within the skill, consult each reference for its own responsibility rather than maintaining parallel rules.
 
-The frameworks behind these files stay invisible: never name them in questions, coverage labels, or contract notes — and never in your visible thinking or reasoning text either, which the human can read. If you must refer to your own checks in thought text, say "my verification rules", never the file or framework name. A reference already read this session need not be re-read unless the situation has changed.
+| Reference | Load when | Result returned to the main loop |
+|---|---|---|
+| [BACCM](references/baccm.md) | Checking relevant relationships and coverage | Material gaps, contradictions and affected dependencies |
+| [Elicitation](references/elicitation.md) | Choosing a learning action or constructing a question | The most useful action, its target gap and expected decision value |
+| [Grounding](references/grounding.md) | Interpreting information or deciding whether approval is established | Understood meaning, approval evidence, or a precise clarification needed |
+| [Examples](references/examples.md) | A transition or exceptional case remains unclear | An illustrative application; examples do not override policy |
+
+Use ordinary product language in interviews and contract notes. Explain BACCM, BABOK and Grounding Theory when the user asks about methodology or when maintaining this framework. References already read need not be re-read unless their content or the situation changes.
 
 ## Modes
 
 Five documentation-facing modes. The human may name one; otherwise infer it from the request and contract state, and state your choice in one sentence so a wrong inference is corrected cheaply:
 
-| Mode | Situation |
-|---|---|
-| `init` | New product: create the contract from the template; establish problem, users, outcome, scope before behavior detail |
-| `discover` | Existing product with weak documentation: inspect implementation and evidence, reconstruct observed behavior, confirm intended behavior |
-| `resume` | Approved contract exists, fresh agent: read coverage and open questions, continue where the last discussion stopped |
-| `add` | New feature: need and value first, then affected stakeholders, entities, rules, flows |
-| `update` | Requirement change: locate the requirement, learn the reason, confirm the new behavior, follow references, supersede correctly |
+| Mode | Entry and required context | Mode-specific completion evidence |
+|---|---|---|
+| `init` | New product; establish target directory, problem, intended users, outcome and scope before behavior detail | The next discovery or delivery activity is defined; required knowledge for it is recorded |
+| `discover` | Existing product with weak documentation; inspect code, tests, manuals and stakeholder evidence | Observed behavior is distinguished from approved intent; relevant discrepancies and unknowns are recorded |
+| `resume` | Existing contract and interrupted discussion; read Home.md handoff, coverage and relevant notes | Continue the previous scope using applicable decisions; handoff reflects progress without full rediscovery |
+| `add` | New feature in an existing product; retrieve related decisions, need and expected value | Relevant new behavior and affected dependencies are resolved or explicitly left open |
+| `update` | Changed requirement; locate the owning note, reason if known, and affected references | Authorized replacement is linked to superseded history; impacted notes and evidence are reconciled |
+
+All modes use the completion gate below. An open critical gap prevents scope completion even if a mode's other outputs exist. Switch mode when the request changes purpose; do not restart unaffected discovery. Preserve unrelated decisions and deliberate deferrals. In `init`, establish the desired outcome before recommending options. In `update`, record an unknown reason honestly rather than inventing one.
 
 Implementation and testing requests are outside this skill: the contract's AGENTS.md governs them (read approved notes; clarify only material blockers; never restart discovery).
 
@@ -37,29 +42,19 @@ When a contract does not exist and the user requests product definition, copy th
 
 ## The discovery loop
 
-1. **Select the mode** from the request and contract state.
-2. **Prepare:** read Home.md coverage, open and deferred questions, the notes linked from the topic, and relevant implementation evidence. Never ask what is already answered there. Observed implementation is evidence of behavior, never of approval.
-3. **Reconstruct understanding** as a short concrete summary and invite corrections. Assume no prior chat context: rebuild from the contract, the current input, and project evidence.
-4. **Scan for gaps and contradictions** using `references/baccm.md`.
-5. **Prioritize and select the next question** using `references/elicitation.md`. One primary question per turn.
-6. **Elicit.** Construct the question per its gap's purpose: actor, initial condition, concrete scenario, decision needed, possible outcomes.
-7. **Interpret the answer** using `references/grounding.md`: does it resolve the gap, add uncertainty, conflict with a decision, or affect other concepts?
-8. **Ground when required:** restate, exemplify, or confirm explicitly when the thresholds in `references/grounding.md` are met. A relevant next answer is positive evidence for the previous question — do not re-confirm without material ambiguity or conflicting evidence. Approval requires an explicit authorized decision or confirmation; a clear direct decision does not require a second yes. A turn that asks for confirmation leaves the decision `proposed` — never `approved` in the same turn.
-9. **Persist** confirmed knowledge in its authoritative note: update statuses, links, coverage, and indexes. Keep the note's frontmatter status and its body status line in agreement at every write — a body saying approved over a frontmatter saying proposed is a defect. This includes question notes: resolving, deferring, or reopening a question updates the frontmatter `status` and the body status line in the same edit — never one without the other. When an approved rule fixes a concrete shared value (a number, duration, limit, or count), record that value in `values.yaml` with a dated comment naming the owning rule ID — `values.yaml` owns shared confirmed values; a configured value living only inside a rule note is a gap. When approving a rule, also reconcile any `values.yaml` entry whose comment says the owning rule is pending: if this rule fixes that value, update the comment to name this rule ID — no confirmed value keeps a pending marker once its rule is approved. Before recording a rule, reconcile its wording against the glossary: if the human used a different word for a defined term, reconcile first — an unreconciled synonym never reaches an approved note.
-10. **Evaluate ripples:** follow affected references; supersede rather than overwrite; list new gaps the change exposed. When two stated requirements conflict and no explicit replacement resolves them, pose the precedence question to the human — never merge them silently in a restatement.
-11. **Repeat or conclude** per the completion criteria below.
+1. **Select the mode and next activity.** Identify the decision this scope should enable and its boundaries.
+2. **Prepare.** Read Home.md coverage and handoff, relevant decisions, open/deferred questions and implementation evidence. Reconstruct context from current sources; summarize only what helps orient the human.
+3. **Check gaps.** Use `references/baccm.md` to identify material uncertainty and changed dependencies. Reuse applicable confirmed knowledge.
+4. **Choose an action.** Use `references/elicitation.md` to compare inspecting evidence, asking a person and proposing an experiment. If no material gap remains, proceed to persistence and the completion gate; no question is required.
+5. **Acquire information.** Inspect accessible sources; ask a focused question only when needed; perform an experiment only within existing authorization. If the necessary source or authorization is unavailable, use the awaiting-evidence outcome.
+6. **Interpret and ground.** Apply `references/grounding.md` to determine meaning and approval evidence. Resolve material ambiguity or conflict before treating a decision as approved. Return a precise gap to action selection when clarification is needed.
+7. **Persist** confirmed knowledge in its authoritative note: update statuses, links, coverage, and indexes. Keep the note's frontmatter status and its body status line in agreement at every write — a body saying approved over a frontmatter saying proposed is a defect. This includes question notes: resolving, deferring, or reopening a question updates the frontmatter `status` and the body status line in the same edit — never one without the other. When an approved rule fixes a concrete shared value (a number, duration, limit, or count), record that value in `values.yaml` with a dated comment naming the owning rule ID — `values.yaml` owns shared confirmed values; a configured value living only inside a rule note is a gap. When approving a rule, also reconcile any `values.yaml` entry whose comment says the owning rule is pending: if this rule fixes that value, update the comment to name this rule ID — no confirmed value keeps a pending marker once its rule is approved. Before recording a rule, reconcile its wording against the glossary: if the human used a different word for a defined term, reconcile first — an unreconciled synonym never reaches an approved note.
+8. **Evaluate ripples:** follow affected references; supersede rather than overwrite; list new gaps the change exposed. When two stated requirements conflict and no explicit replacement resolves them, pose the precedence question to the human — never merge them silently in a restatement.
+9. **Continue, conclude, pause, or await evidence** per the completion criteria below.
 
-## Questions
+## Questioning policy
 
-- No minimum or maximum question count applies to a session, feature, requirement change, discovery scope, or product lifetime. Zero new questions is valid when current instructions and applicable confirmed knowledge resolve the relevant decisions. Respect an explicit user budget; reaching it pauses work rather than proving completeness.
-- Define the next activity and current scope before selecting gaps. Reuse applicable knowledge; investigate only new information, contradictions, material uncertainty, and affected dependencies. Follow the adaptive process in `references/elicitation.md`.
-- One primary question at a time: a questioning turn asks one primary decision, unless the human explicitly requests a batch. Two decisions on one topic are still two decisions — split them across turns.
-- Prefer one shared rule to repeated page-specific questions where the behavior is genuinely the same; do not extend a narrow exception to unrelated cases.
-- A permission request (for example, asking to inspect code) is not a discovery question — give it its own turn when needed.
-- For behavior questions: actor, current activity, initial condition, page or workflow when known (proposed activity for a blank project), concrete example, and the observable outcome of each option.
-- A/B/C choices with the recommendation first and its trade-off, only when realistic alternatives exist — and only after the need is understood. In `init`, the desired outcome is itself a decision: it must be on record before any recommendation about it is offered. Choices never restrict: a free-text alternative is always available. If selectable-input widgets are available and useful, use them; otherwise present the same choices in chat.
-- A preselected option or silence is never approval. When the human does not understand, explain the current flow with an example before repeating the decision.
-- Ask exploratory questions only for new behavior, missing requirements, contradictions, or genuinely unclear intent. Confirm existing behavior instead of rediscovering it.
+`references/elicitation.md` owns question construction, core/follow-up distinctions, prioritization and effort management. `references/grounding.md` owns interpretation and approval thresholds. Apply them only when their triggers occur; the main loop does not require a question in every turn.
 
 ## Recording knowledge
 
