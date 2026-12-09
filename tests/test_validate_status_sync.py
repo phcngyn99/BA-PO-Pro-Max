@@ -102,6 +102,27 @@ Question: a question whose body carries no status line.
         result = self.run_validator()
         self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
 
+    def test_arrow_final_segment_checked(self):
+        self.write(
+            "questions/Q-093.md",
+            """---
+id: "Q-093"
+title: "Arrow final state"
+type: "question"
+status: "open"
+tags: ["spec/question"]
+---
+
+# Q-093 — Arrow final state
+
+Question: sample question text.
+Status: open -> resolved
+""",
+        )
+        result = self.run_validator()
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn("Q-093", result.stdout + result.stderr)
+
     def test_rule_decision_mismatch_fails(self):
         self.write(
             "rules/RULE-091.md",
