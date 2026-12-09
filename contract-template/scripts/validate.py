@@ -28,11 +28,12 @@ for p in files:
                 body=None
                 for line in text.splitlines():
                     m=re.match(r'^(Decision(?: status)?|Status):\s*(.+)$',line)
-                    if m and 'Affects' not in line:
-                        word=re.split(r'\s*->\s*',m.group(2).strip())[-1]
-                        word=re.match(r'[A-Za-z]+',word)
-                        if word:
-                            body=(m.group(1),word.group(0));break
+                    if m:
+                        value=re.split(r'affects\s*:',m.group(2).strip(),maxsplit=1,flags=re.I)[0]
+                        word=re.split(r'\s*->\s*',value.strip())[-1]
+                        w=re.match(r'[A-Za-z]+',word)
+                        if w:
+                            body=(m.group(1),w.group(0));break
                 if body:
                     key='decision' if body[0].startswith('Decision') else 'status'
                     want=str(props.get(key,'')).lower()
