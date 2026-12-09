@@ -1,5 +1,5 @@
 ---
-name: product-contract
+name: BAPO
 description: Develop and maintain a linked product specification through framework-driven discovery. Use for new product definition (init), reconstructing an undocumented product (discover), continuing an approved contract in a fresh session (resume), adding a feature (add), or changing agreed behavior (update). Do not restart discovery for ordinary implementation or testing tasks.
 ---
 

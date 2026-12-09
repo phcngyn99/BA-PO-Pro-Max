@@ -26,7 +26,7 @@ Graph view shows note links. Use a local graph around a rule to inspect its refe
 
 ## Discussion workflow
 
-See the [Product contract discussion skill](../.agents/skills/product-contract/SKILL.md). [[AGENTS]] selects this workflow for product definition and requirement changes. Development requests read approved notes without restarting discovery.
+See the [BAPO skill](../.agents/skills/bapo/SKILL.md). [[AGENTS]] selects this workflow for product definition and requirement changes. Development requests read approved notes without restarting discovery.
 
 ## Start a project
 

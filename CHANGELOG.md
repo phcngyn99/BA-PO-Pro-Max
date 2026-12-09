@@ -14,9 +14,11 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Changed
 
-- The product-contract skill now runs framework-driven discovery: it prepares before asking (contract, evidence, open questions), adapts each question to the current knowledge gap, verifies shared understanding proportionally before recording approval, and concludes on scoped completion criteria. Reference files (`references/baccm.md`, `references/elicitation.md`, `references/grounding.md`) carry the methodology and load on demand; the workflow stays in `SKILL.md`. Five documentation modes: `init`, `discover`, `resume`, `add`, `update`.
+- The skill is renamed: `product-contract` → `bapo` (Business Analyst / Product Owner). Modes are invoked as `bapo init`, `bapo discover`, `bapo resume`, `bapo add`, `bapo update`. The skill folder is now `.agents/skills/bapo/`; the product contract itself keeps its name and location (`contract/`).
 
-- The product-contract skill relocated from the contract vault to the project-root `.agents/skills/product-contract/` so agents discover it automatically (OpenCode and other `.agents`-compatible hosts) or load it by pointer.
+- The BAPO skill (formerly product-contract) runs framework-driven discovery: it prepares before asking (contract, evidence, open questions), adapts each question to the current knowledge gap, verifies shared understanding proportionally before recording approval, and concludes on scoped completion criteria. Reference files (`references/baccm.md`, `references/elicitation.md`, `references/grounding.md`) carry the methodology and load on demand; the workflow stays in `SKILL.md`. Five documentation modes: `init`, `discover`, `resume`, `add`, `update`.
+
+- The skill relocated from the contract vault to the project-root `.agents/skills/bapo/` so agents discover it automatically (OpenCode and other `.agents`-compatible hosts) or load it by pointer.
 - README setup reduced to one command with a manual fallback.
 
 ### Removed

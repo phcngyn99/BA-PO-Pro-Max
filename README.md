@@ -5,7 +5,7 @@ A reusable product-contract workspace for collaborative business analysis with h
 ## What is included
 
 - An Obsidian-ready Markdown vault with flat YAML properties and stable IDs.
-- A project-root skill at .agents/skills/product-contract/ for guided discovery, concrete examples and recommended A/B/C choices. OpenCode and other .agents-compatible hosts discover it automatically; other agents can load it by pointer.
+- A project-root skill at .agents/skills/bapo/ (BAPO) for guided discovery, concrete examples and recommended A/B/C choices. OpenCode and other .agents-compatible hosts discover it automatically; other agents can load it by pointer.
 - Framework-driven discovery inside that skill: the agent reconstructs what is already known before asking, adapts each question to the current knowledge gap, detects contradictions between decisions, verifies shared understanding with restatements and concrete examples before recording approval, and stops when the agreed scope is sufficiently understood — asking only what genuinely needs a human decision.
 - Terms, entities, relationships, states, rules, flows and questions.
 - Bases tables for rules/questions and a file-backed Canvas example.
@@ -25,19 +25,19 @@ This creates the project directory with a `contract/` copy of contract-template/
 ### Manual setup
 
 1. Copy contract-template/ from this repository into your project's contract/ folder. Do not overwrite an existing contract.
-2. Copy .agents/ from this repository to your project's root. Do not overwrite an existing `.agents/` folder; if one exists, merge only if it does not already contain `skills/product-contract/`.
+2. Copy .agents/ from this repository to your project's root. Do not overwrite an existing `.agents/` folder; if one exists, merge only if it does not already contain `skills/bapo/`.
 3. Add this pointer to the project's root AGENTS.md, preserving its other instructions (the marker is the skill path line, so the pointer is not added twice):
 
 ```markdown
 For product definition and requirement changes, read contract/AGENTS.md
-and follow the project-root skill at .agents/skills/product-contract/SKILL.md.
+and follow the project-root skill at .agents/skills/bapo/SKILL.md.
 For development or testing, read the relevant approved contract notes;
 do not restart full brainstorming.
 ```
 
 4. Ask your agent:
 
-> Read contract/AGENTS.md and follow the product-contract skill at .agents/skills/product-contract/SKILL.md. Help me define this product through business-analysis discussions. My idea is: ...
+> Read contract/AGENTS.md and follow the BAPO skill at .agents/skills/bapo/SKILL.md. Help me define this product through business-analysis discussions. My idea is: ...
 
 5. Open contract/ as an Obsidian vault and start at Home.md if you want visual navigation. AI agents can use the files without Obsidian running.
 
@@ -48,7 +48,7 @@ Template ID notes are examples, not approved requirements. Replace or remove ill
 ```text
 AGENTS.md
 .agents/
-  skills/product-contract/SKILL.md
+  skills/bapo/SKILL.md
 contract-template/
   AGENTS.md
   Home.md

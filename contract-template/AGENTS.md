@@ -4,9 +4,9 @@ This folder is the shared product specification for humans and AI agents. The ow
 
 ## Choose the workflow
 
-- For new product definition, continuing requirements discussions, or changes to agreed behavior, read [the product-contract skill](../.agents/skills/product-contract/SKILL.md) and use it alongside this maintenance contract.
+- For new product definition, continuing requirements discussions, or changes to agreed behavior, read [the BAPO skill](../.agents/skills/bapo/SKILL.md) and use it alongside this maintenance contract.
 - For implementation or testing requests, read the relevant approved notes and follow repository instructions. Do not restart full brainstorming; clarify only gaps that materially affect the requested work.
-- A missing contract alone does not trigger discovery. The user's task must involve product definition. In a new project, the root AGENTS.md should point here; if contract/ is absent but contract-template/ exists, read the template's AGENTS.md and the project-root skill at `.agents/skills/product-contract/SKILL.md` to initialize it safely.
+- A missing contract alone does not trigger discovery. The user's task must involve product definition. In a new project, the root AGENTS.md should point here; if contract/ is absent but contract-template/ exists, read the template's AGENTS.md and the project-root skill at `.agents/skills/bapo/SKILL.md` to initialize it safely.
 - Agents discover the skill automatically from the project root `.agents/skills/` path where the host supports it (for example OpenCode); otherwise it is loaded explicitly through this instruction.
 
 ## Read and resolve
@@ -19,7 +19,7 @@ This folder is the shared product specification for humans and AI agents. The ow
 
 ## Inspect before asking
 
-- Assume a fresh agent has no prior chat context. Use the product-contract skill at the project root to reconstruct product understanding and maintain scope-based discovery coverage in Home.md. Review relevant business-analysis areas systematically; do not repeat documented answers or declare completeness without reviewing remaining gaps.
+- Assume a fresh agent has no prior chat context. Use the BAPO skill at the project root to reconstruct product understanding and maintain scope-based discovery coverage in Home.md. Review relevant business-analysis areas systematically; do not repeat documented answers or declare completeness without reviewing remaining gaps.
 
 - Before asking about behavior in an existing product, inspect the relevant current implementation, handlers, contracts and tests. Use available runtime evidence when needed; identify the checkout/revision and distinguish code inspection from executed verification.
 - For behavior already implemented, briefly describe what it does and ask the owner to confirm keeping it. Do not reopen it as an unexplored design choice or ask questions the implementation already answers.
