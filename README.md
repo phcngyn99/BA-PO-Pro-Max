@@ -5,7 +5,7 @@ A reusable product-contract workspace for collaborative business analysis with h
 ## What is included
 
 - An Obsidian-ready Markdown vault with flat YAML properties and stable IDs.
-- A contract-local skill for guided discovery, concrete examples and recommended A/B/C choices.
+- A project-root skill at .agents/skills/product-contract/ for guided discovery, concrete examples and recommended A/B/C choices. OpenCode and other .agents-compatible hosts discover it automatically; other agents can load it by pointer.
 - Terms, entities, relationships, states, rules, flows and questions.
 - Bases tables for rules/questions and a file-backed Canvas example.
 - Agent instructions for authority, direct edits, proposals, approval, superseded decisions and implementation evidence.
@@ -13,21 +13,32 @@ A reusable product-contract workspace for collaborative business analysis with h
 
 ## Use in a new project
 
+From this repository, run:
+
+```bash
+python3 scripts/new-project.py /path/to/your-project
+```
+
+This creates the project directory with a `contract/` copy of contract-template/, a project-root `.agents/` copy of the skill, and a pointer in the project's AGENTS.md. It refuses to overwrite an existing `contract/` or `.agents/`, and supports `--dry-run` to preview the planned actions.
+
+### Manual setup
+
 1. Copy contract-template/ from this repository into your project's contract/ folder. Do not overwrite an existing contract.
-2. Add this pointer to the project's root AGENTS.md, preserving its other instructions:
+2. Copy .agents/ from this repository to your project's root.
+3. Add this pointer to the project's root AGENTS.md, preserving its other instructions (the marker is the skill path line, so the pointer is not added twice):
 
 ```markdown
 For product definition and requirement changes, read contract/AGENTS.md
-and follow its local skill at skills/product-contract/SKILL.md.
+and follow the project-root skill at .agents/skills/product-contract/SKILL.md.
 For development or testing, read the relevant approved contract notes;
 do not restart full brainstorming.
 ```
 
-3. Ask your agent:
+4. Ask your agent:
 
-> Read contract/AGENTS.md and use its local product-contract skill. Help me define this product through business-analysis discussions. My idea is: ...
+> Read contract/AGENTS.md and follow the product-contract skill at .agents/skills/product-contract/SKILL.md. Help me define this product through business-analysis discussions. My idea is: ...
 
-4. Open contract/ as an Obsidian vault and start at Home.md if you want visual navigation. AI agents can use the files without Obsidian running.
+5. Open contract/ as an Obsidian vault and start at Home.md if you want visual navigation. AI agents can use the files without Obsidian running.
 
 Template ID notes are examples, not approved requirements. Replace or remove illustrative content and repair references as real definitions are added. The agent records each explicit answer, tracks discovery coverage in Home.md, and leaves continuation links for future agents.
 
@@ -35,10 +46,11 @@ Template ID notes are examples, not approved requirements. Replace or remove ill
 
 ```text
 AGENTS.md
+.agents/
+  skills/product-contract/SKILL.md
 contract-template/
   AGENTS.md
   Home.md
-  skills/product-contract/SKILL.md
   terms/
   domain/
   rules/
@@ -46,6 +58,8 @@ contract-template/
   questions/
   views/
   scripts/validate.py
+scripts/new-project.py
+tests/
 ```
 
 Root glossary.md, domain.md, rules.md and flows.md inside the template are navigation indexes. Notes own their definitions. glossary.yaml is a compatibility pointer; values.yaml owns confirmed shared values.
