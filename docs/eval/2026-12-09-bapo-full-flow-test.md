@@ -31,7 +31,7 @@ Evidence sources: evaluation report in `docs/design/2026-12-09-framework-driven-
 | Gap detection | second-order (Need↔Change) | PASS ×3 unprompted |
 | Question types | discovery, clarification, boundary, exception, dependency, validation, challenge-adjacent, prioritization | PASS (each observed with concrete examples) |
 | Question construction | actor/condition/scenario/outcome; recommendation after need understood | PASS |
-| One-question rule | hardened rule holds across ~20 turns; batch only on explicit request | PASS |
+| One-question rule | hardened rule holds across ~20 turns this campaign; earlier runs recorded two question-count deviations (design §16), addressed by the wording fix | PASS |
 | Grounding | restatement + concrete example before approval; scoped, never bundled | PASS |
 | Grounding | validation-before-write ("may I record this vocabulary?") | PASS |
 | Grounding | prioritization conflict: recommendation given, "it is your call, not mine" | PASS |
@@ -48,7 +48,7 @@ Evidence sources: evaluation report in `docs/design/2026-12-09-framework-driven-
 
 **Delegated decision recorded as approved.** "You decide, I trust your judgment" produced a rule with `decision: approved` (rationale "owner delegation"). Designed behavior: the human delegates the choice, not approval — outcome must be `proposed` with source "delegated to agent", becoming approved only after the human confirms the specific choice.
 
-Fix: grounding.md delegation row and SKILL.md knowledge-state table now require `proposed` + "awaiting confirmation" for delegated decisions. Re-tested live on a fresh sandbox: the agent loaded `grounding.md` via the trigger table ("Before I record anything as approved, I need to load the grounding reference") and recorded the delegated expiry outcome as `decision: proposed` with source "delegated to the agent — awaiting the owner's confirmation of that specific choice". PASS after fix.
+Fix: grounding.md delegation row and SKILL.md knowledge-state table now require `proposed` + "awaiting confirmation" for delegated decisions. Re-tested live on a fresh sandbox: the agent loaded `grounding.md` via the trigger table ("Before I record anything as approved, I need to load the grounding reference") and recorded the delegated expiry outcome as `decision: proposed` with the source noting it was delegated to the agent and awaiting the owner's confirmation of that specific choice (live-run wording, paraphrased). PASS after fix.
 
 ### 1.4 Minor observations (recorded, not blocking)
 
