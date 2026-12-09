@@ -70,6 +70,7 @@ Map every piece of knowledge to its contract state — never invent new statuses
 | Observed implementation | "Observed (unconfirmed): …" in the note body; never approved by its existence |
 | Human statement, unconfirmed | held in conversation; recorded as `proposed` with source "stated by owner, unconfirmed" when continuity requires |
 | Agent assumption | stated in chat as an assumption; recorded as `proposed` with source "agent inference" only when material for continuity |
+| Delegated decision | recorded as `proposed` with source "delegated to agent"; `approved` only after the human confirms the specific choice |
 | Unknown | coverage row `open`; question note when material |
 | Contradiction | question note left `open`; conflicts are never silently resolved |
 | Deferred / inapplicable | question `deferred` / coverage `not applicable` with rationale |
