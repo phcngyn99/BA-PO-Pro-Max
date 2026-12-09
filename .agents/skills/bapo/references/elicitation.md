@@ -12,7 +12,7 @@ The human may name a mode explicitly or describe the situation; when inferring, 
 | `discover` | Existing product; weak or missing documentation | Inspect implementation, tests, manuals, and available evidence. Reconstruct observed behavior as a short concrete summary. Ask the owner to confirm intended behavior where it matters | Never present observed implementation as approved requirements; never ask what the code already answers |
 | `resume` | Approved contract exists; fresh agent, continuing discussion | Read Home.md coverage, open and deferred questions, and the notes linked from the current topic. State where the previous discussion stopped | Never reopen settled decisions or deliberate deferrals without a reason; never restart full discovery |
 | `add` | New feature inside an approved contract | Understand the need and expected value first; then find the affected stakeholders, entities, rules, and flows | Preserve unrelated existing decisions; no new vocabulary that duplicates defined terms |
-| `update` | Requirement change | Identify the existing requirement note. Learn the reason for the change. Confirm the new behavior; follow affected references; supersede the old decision with a replacement link | Never delete history; never reinterpret a rule change as a label change |
+| `update` | Requirement change | Identify the existing requirement note. Ask the reason for the change unless the owner already stated it. Confirm the new behavior; follow affected references; supersede the old decision with a replacement link | Never delete history; never reinterpret a rule change as a label change; if the reason stays unknown, record that fact on the replacement note |
 
 ## The five tasks, adapted
 
@@ -32,7 +32,7 @@ Select the type by the purpose of the gap — never by a fixed sequence:
 - **Exception** — unexpected or alternative behavior: "What should happen if payment succeeds but order creation fails?"
 - **Dependency** — relationships between decisions: "If an order is cancelled, should its inventory reservation also be cancelled?"
 - **Validation** — verify an interpretation: "My understanding is that cancelled orders stay in history but cannot be edited. Is that correct?"
-- **Challenge** — an approved requirement appears inconsistent: "Rule A allows managers to edit completed orders, but completed orders are described as immutable. Which takes precedence?"
+- **Challenge** — an approved requirement appears inconsistent: pose the conflict explicitly and ask which takes precedence — never merge two conflicting requirements silently inside a restatement. Example: "Rule A allows managers to edit completed orders, but completed orders are described as immutable. Which takes precedence?"
 - **Prioritization** — competing needs: "Should the workflow favor faster processing or stricter verification?"
 
 ## Question construction
@@ -45,7 +45,7 @@ Style rules (one idea per question; the decision being asked must be unambiguous
 - Actor, condition, and outcome are explicit — never implied.
 - Negation and scope are preserved exactly: "only before processing", "never auto-assign", "except managers".
 - No vague quantifiers: no "some", "etc.", "and so on" in a question that expects a decision.
-- Terminology matches the contract's defined terms; if the human uses a different word, reconcile it to a glossary term or define a new one.
+- Terminology matches the contract's defined terms; if the human uses a different word for a defined term, reconcile it to the glossary term or define a new one before recording — an unreconciled synonym must never reach an approved note.
 - Short sentences. If the question needs a scenario, give the scenario first, then the decision question.
 
 ## Prioritization
