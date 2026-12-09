@@ -22,11 +22,16 @@ This folder is the shared product specification for humans and AI agents. The ow
 - Assume a fresh agent has no prior chat context. Use the BAPO skill at the project root to reconstruct product understanding and maintain scope-based discovery coverage in Home.md. Review relevant business-analysis areas systematically; do not repeat documented answers or declare completeness without reviewing remaining gaps.
 
 - Before asking about behavior in an existing product, inspect the relevant current implementation, handlers, contracts and tests. Use available runtime evidence when needed; identify the checkout/revision and distinguish code inspection from executed verification.
-- For behavior already implemented, briefly describe what it does and ask the owner to confirm keeping it. Do not reopen it as an unexplored design choice or ask questions the implementation already answers.
+- For behavior already implemented, briefly describe what it does and ask the owner to confirm keeping it only when intended behavior is not already explicitly approved and applicable. Do not reopen it as an unexplored design choice or ask questions the implementation already answers.
 - Ask exploratory questions only for new behavior, missing requirements, contradictions or genuinely unclear intent. If inspection cannot resolve a gap, explain that specific gap.
 - Code inspection establishes observed implementation, not business approval. Record the observation separately until the owner confirms the intended rule. Preserve prior explicit decisions and flag any mismatch.
 
 ## Maintain during discussion
+
+- Reuse confirmed knowledge while its scope and assumptions remain applicable. For important claims, retain source or decision owner, applicable context/version, dependencies, supporting evidence and review triggers in the owning note body. Use existing IDs and statuses; do not add mandatory schema fields.
+- Reopen knowledge for a stated reason: changed behavior, stakeholder/context changes, contradictory evidence, an incident, changed dependency, or a review trigger for a volatile assumption. Age alone does not require another interview. Preserve historical approval while recording a question about current applicability; supersede only when the replacement decision is established.
+- A clear direct decision from the authorized owner is explicit approval for its exact scope. Do not demand a second yes. Clarify material ambiguity or unresolved conflict; agent proposals and inferred behavior still require confirmation.
+- Record the current scope, intended next activity and session outcome in Home.md: sufficiently understood, paused, or awaiting evidence. Keep affected IDs, remaining gaps, next evidence source/action and resumption reason. These outcomes do not replace existing note statuses. A time or question budget ending never establishes completeness.
 
 - Record explicit decisions as approved; recommendations as proposed; unresolved choices as open questions. Do not treat questions, examples, or silence as approval. An assumption is never recorded as approved: assumptions, owner statements not yet confirmed, and agent inferences are recorded as proposed with their source named, or kept in conversation when short-lived.
 - Direct human edits are intended input. Keep clear approved edits; flag ambiguous or conflicting edits without inventing approval or authorship.
