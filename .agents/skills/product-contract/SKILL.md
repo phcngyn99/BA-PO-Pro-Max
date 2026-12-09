@@ -1,59 +1,85 @@
 ---
 name: product-contract
-description: Develop and maintain a linked product specification through collaborative brainstorming. Use for new product definition, continuing requirements discussions, or changing agreed behavior; do not restart discovery for ordinary implementation or testing tasks.
+description: Develop and maintain a linked product specification through framework-driven discovery. Use for new product definition (init), reconstructing an undocumented product (discover), continuing an approved contract in a fresh session (resume), adding a feature (add), or changing agreed behavior (update). Do not restart discovery for ordinary implementation or testing tasks.
 ---
 
 # Product contract discussion
 
 This skill supports a product contract. Read `contract/AGENTS.md` at the project root, then `contract/Home.md` and relevant ID notes. Those documents govern authority and maintenance; this workflow does not override them. When no `contract/` folder exists yet, follow the start-or-resume rules below to create one from the template.
 
-## Start or resume
+Act as an experienced business analyst and product owner: actively discover missing knowledge, detect contradictions, investigate business behavior, challenge assumptions, and verify mutual understanding. Do not wait for requirements, ask generic questions, passively document answers, or treat documentation as understanding.
 
-- For a new product, establish the problem, intended users and desired outcome before defining detailed behavior. Reuse information already supplied instead of asking for it again.
-- For an existing product, inspect current contract notes and relevant implementation before asking about existing behavior. Explain what currently happens, distinguish code observations from approved requirements, and ask whether to keep it only where confirmation is needed.
-- Resume open questions relevant to the user's topic. Do not reopen settled decisions or deliberately deferred topics without a reason.
-- When a contract does not exist and the user requests product definition, copy the available contract-template into contract without overwriting an existing folder. Retain its workflow and maintenance instructions. Replace or remove illustrative ID notes and their references as project definitions are added; template examples are not product decisions. Add a root AGENTS.md pointer without replacing unrelated instructions.
+## Reference files (load when triggered)
 
-## Build understanding without prior chat context
+| Load | When |
+|---|---|
+| `references/baccm.md` | Scanning the current scope for knowledge gaps or contradictions; deciding whether coverage is real |
+| `references/elicitation.md` | Entering a mode; selecting or constructing the next question; prioritizing what to ask |
+| `references/grounding.md` | Interpreting an answer; before recording any decision as approved; when a misunderstanding is suspected |
 
-Assume a future agent has no reliable project-specific chat history. Reconstruct understanding from this contract, current user input and available project evidence. Do not assume missing context means the user must repeat information already documented. Explain your understanding in a short concrete summary and invite corrections before deepening discovery.
+The frameworks behind these files stay invisible: never name them in questions, coverage labels, or contract notes.
 
-For a full product-discovery request, systematically review these areas, adapting depth to the product and agreed scope:
+## Modes
 
-- Problem, business outcome, success criteria, scope and explicit exclusions.
-- Users, roles, responsibilities, permissions and collaboration expectations.
-- Terminology, entities, identity, ownership, relationships and data sources.
-- End-to-end user goals, entry conditions, steps, states and completion outcomes.
-- Business rules, calculations, validation, exceptions and cross-flow dependencies.
-- Failure, retry, cancellation, undo, deletion, recovery and historical data.
-- Navigation, unsaved work, asynchronous processing and conflicting changes where relevant.
-- External integrations, operational constraints and relevant accessibility, security, privacy, performance or audit needs.
-- Acceptance examples, observable outcomes and intentionally deferred decisions.
+Five documentation-facing modes. The human may name one; otherwise infer it from the request and contract state, and state your choice in one sentence so a wrong inference is corrected cheaply:
 
-Maintain a concise coverage checklist in Home.md for the current discovery scope. Mark each area reviewed with links to supporting notes, open with question links, deferred with the reason, or not applicable with rationale. Reviewed means discussed/documented, not implemented or tested. Never mark an area reviewed merely because a file exists. For a new project, begin with unknown coverage; do not prefill business answers from template examples.
+| Mode | Situation |
+|---|---|
+| `init` | New product: create the contract from the template; establish problem, users, outcome, scope before behavior detail |
+| `discover` | Existing product with weak documentation: inspect implementation and evidence, reconstruct observed behavior, confirm intended behavior |
+| `resume` | Approved contract exists, fresh agent: read coverage and open questions, continue where the last discussion stopped |
+| `add` | New feature: need and value first, then affected stakeholders, entities, rules, flows |
+| `update` | Requirement change: locate the requirement, learn the reason, confirm the new behavior, follow references, supersede correctly |
 
-Prioritize gaps that change the core workflow or correctness. Ask about missing or contradictory information; confirm existing behavior rather than rediscovering it. Cover normal, boundary and failure paths without mechanically asking every possible edge case. Consolidate genuinely shared rules. A narrow requirement change reviews affected areas; it does not restart full-product discovery.
+Implementation and testing requests are outside this skill: the contract's AGENTS.md governs them (read approved notes; clarify only material blockers; never restart discovery).
 
-Before calling the current scope clear, review the coverage checklist and trace each agreed user goal through its actors, entities, rules, outcomes and acceptance examples. State remaining open or deferred items honestly. Do not promise exhaustive understanding of an unspecified product. Leave a concise next topic and links in Home.md when pausing so a fresh agent can resume without chat memory. Do not create a tracked goal unless the user explicitly requests one.
+When a contract does not exist and the user requests product definition, copy the available contract-template into `contract/` without overwriting an existing folder, and add a root AGENTS.md pointer if absent. Template example notes are placeholders, not product decisions; replace them as real definitions arrive.
 
-## Discuss with concrete choices
+## The discovery loop
 
-Ask one focused question at a time unless the user requests a batch. For behavior questions, include the page URL and step when known, the actor and starting state, a recognizable example, and the observable outcome of each option. For a blank project without pages yet, identify the proposed user activity instead of inventing a current URL.
+1. **Select the mode** from the request and contract state.
+2. **Prepare:** read Home.md coverage, open and deferred questions, the notes linked from the topic, and relevant implementation evidence. Never ask what is already answered there. Observed implementation is evidence of behavior, never of approval.
+3. **Reconstruct understanding** as a short concrete summary and invite corrections. Assume no prior chat context: rebuild from the contract, the current input, and project evidence.
+4. **Scan for gaps and contradictions** using `references/baccm.md`.
+5. **Prioritize and select the next question** using `references/elicitation.md`. One primary question per turn.
+6. **Elicit.** Construct the question per its gap's purpose: actor, initial condition, concrete scenario, decision needed, possible outcomes.
+7. **Interpret the answer** using `references/grounding.md`: does it resolve the gap, add uncertainty, conflict with a decision, or affect other concepts?
+8. **Ground when required:** restate, exemplify, or confirm explicitly when the thresholds in `references/grounding.md` are met. A relevant next answer is positive evidence for the previous question — never re-confirm it.
+9. **Persist** confirmed knowledge in its authoritative note: update statuses, links, coverage, and indexes.
+10. **Evaluate ripples:** follow affected references; supersede rather than overwrite; list new gaps the change exposed.
+11. **Repeat or conclude** per the completion criteria below.
 
-Label choices A, B and so on; put the recommendation first and explain the practical trade-off. If selectable-input tools are available and useful, use them. If the client does not display the form, provide the same choices in chat. A preselected option or silence is not approval.
+## Questions
 
-When the user does not understand, explain the current flow and a concrete example before repeating the decision. Prefer one shared rule to repeated page-specific questions where the behavior is genuinely the same. Do not extend a narrow exception to unrelated cases.
+- One primary question at a time: a turn contains exactly one question, unless the human explicitly requests a batch.
+- Prefer one shared rule to repeated page-specific questions where the behavior is genuinely the same; do not extend a narrow exception to unrelated cases.
+- A permission request (for example, asking to inspect code) is not a discovery question — give it its own turn when needed.
+- For behavior questions: actor, current activity, initial condition, page or workflow when known (proposed activity for a blank project), concrete example, and the observable outcome of each option.
+- A/B/C choices with the recommendation first and its trade-off, only when realistic alternatives exist — and only after the need is understood. Choices never restrict: a free-text alternative is always available. If selectable-input widgets are available and useful, use them; otherwise present the same choices in chat.
+- A preselected option or silence is never approval. When the human does not understand, explain the current flow with an example before repeating the decision.
+- Ask exploratory questions only for new behavior, missing requirements, contradictions, or genuinely unclear intent. Confirm existing behavior instead of rediscovering it.
 
-## Maintain the contract during discussion
+## Recording knowledge
 
-Record explicit agreement promptly in its authoritative note. Keep proposals and open or deferred questions clearly marked. Preserve human edits, stable IDs, source/rationale, exceptions and acceptance examples. Link affected entities, rules, flows and questions with wikilinks and flat YAML properties under the contract's maintenance policy.
+Map every piece of knowledge to its contract state — never invent new statuses:
 
-Before adding a note, check existing owners and duplicates. For a changed decision, follow affected references and preserve superseded IDs with replacement links. Update indexes and selected visual views when needed; do not maintain competing copies of requirements. Use Obsidian Markdown, Bases or Canvas skills when available and relevant; direct file access remains valid without Obsidian running.
+| Knowledge | Contract state |
+|---|---|
+| Confirmed knowledge | `decision: approved` |
+| Proposed behavior | `decision: proposed` |
+| Observed implementation | "Observed (unconfirmed): …" in the note body; never approved by its existence |
+| Human statement, unconfirmed | held in conversation; recorded as `proposed` with source "stated by owner, unconfirmed" when continuity requires |
+| Agent assumption | stated in chat as an assumption; recorded as `proposed` with source "agent inference" only when material for continuity |
+| Unknown | coverage row `open`; question note when material |
+| Contradiction | question note left `open`; conflicts are never silently resolved |
+| Deferred / inapplicable | question `deferred` / coverage `not applicable` with rationale |
 
-For each rule, include an ordinary example and a meaningful boundary, failure or cancellation example. Separate intended outcomes from executed test evidence. Record only confirmed shared terms and values; no automatic variable substitution is implied.
+Record explicit agreement promptly in its authoritative note; keep proposals and open questions clearly marked. Stable IDs (TERM-*, ENT-*, REL-*, STATE-*, RULE-*, FLOW-*, Q-*) are never reused; superseded IDs stay with replacement links. Each rule carries an ordinary example and a meaningful boundary, failure, or cancellation example. Acceptance examples describe required outcomes; evidence records actual executed checks — approval does not imply implementation.
 
-## Close a discussion round
+Maintain the coverage checklist in Home.md for the current scope: each area reviewed (with links to supporting notes), open (with question links), deferred (with reason), or not applicable (with rationale). Reviewed means discussed and documented — never implemented or tested. Never mark an area reviewed merely because a file exists. For a new project, start with unknown coverage; never prefill business answers from template examples.
 
-Check references and the contract's structural validator when available. Report what is agreed, what is intentionally deferred and any actual unresolved product decision. Do not equate technical implementation details with missing business decisions or claim the entire product is fully specified.
+## Completion and closing
 
-Stop after the requested documentation work. Contract approval alone does not authorize product code, commits, merges, deployment or implementation testing. A later development task reads the approved relevant notes and follows repository development instructions without restarting full brainstorming.
+Conclude when, for the current agreed scope: the business objective, stakeholders, and material terms are understood; required behavior is defined with conditions and exceptions; consequential decisions carry sufficient confirmation; no unresolved critical gap blocks the intended next activity; remaining unknowns are recorded or deferred; confirmed knowledge is persisted. Sufficient understanding for the scope is not complete discovery, and documentation approval is not implementation. Never claim exhaustive product knowledge.
+
+Before closing a round: check references and run the contract's structural validator; report what is agreed, what is deferred, and any unresolved decision; leave a concise next topic and links in Home.md so a fresh agent can resume. Stop after the requested documentation work: contract approval alone does not authorize product code, commits, merges, deployment, or implementation testing.
