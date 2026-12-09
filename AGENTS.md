@@ -1,4 +1,4 @@
-# BA-PO-Pro-Max
+# BA PO ProMax
 
 This repository maintains a reusable business-analysis and product-owner discussion workflow. It contains no specific customer product contract.
 

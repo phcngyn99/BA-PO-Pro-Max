@@ -26,3 +26,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - `contract-template/skills/` (the skill no longer lives inside the contract vault).
 
 - Delegated decisions (owner says "you decide") are now recorded as `proposed` with source "delegated to agent" and become approved only after the owner confirms the specific choice. Found and fixed during the full-flow behavioral test (`docs/eval/2026-12-09-bapo-full-flow-test.md`).
+
+### Changed
+
+- README restructured; project name set to BA PO ProMax (hyphens dropped): modes table, session flow, honest working principles; repository and agent rules retitled.
+- Skill hardened against the findings of the six-agent behavioral campaign (approval timing, challenge precedence, one decision per turn, terminology reconciliation, invisibility in visible thinking text, coverage reconciliation). See docs/eval/.
