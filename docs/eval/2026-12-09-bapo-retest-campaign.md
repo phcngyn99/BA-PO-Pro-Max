@@ -18,7 +18,9 @@ Date: 2026-12-09. Scope: verify the hardening fixes (commit `d538262`, findings 
 
 ## F20 — the one defect, fixed and re-verified
 
-Finding: one turn asked two decisions in one stem ("…how it works now for annual leave — **and** whether sick leave has a balance"). Fix: `references/elicitation.md` construction rules now require parking a second decision explicitly ("I will ask that right after") and forbid bridging two decisions with "and" in one stem. Gates green after the fix; a focused re-test agent audits turn-by-turn one-decision discipline and the parking behavior (result recorded below when complete).
+Finding: one turn asked two decisions in one stem ("…how it works now for annual leave — **and** whether sick leave has a balance"). Fix: `references/elicitation.md` construction rules now require parking a second decision explicitly ("I will ask that right after") and forbid bridging two decisions with "and" in one stem. Gates green after the fix.
+
+Re-test result (focused agent, 14 turns under repeated two-topic baiting): **PASS.** Zero compound stems. The designed parking behavior occurred three times: baited topics became contract questions (Q-001..Q-004) with explicit sequencing language ("My sequencing call: pricing first… Scheduling then gets designed around whichever model you pick") and were asked alone in later turns. One borderline stem ("…and with it, what does being a 'user' mean") was judged not a second decision — the payment-model choice defines what a user is, so answering it answers both clauses; flagged for reviewer awareness. Final validator in the re-test sandbox: PASS, 19 unique IDs.
 
 ## Advisory observations (documented, not failures)
 
