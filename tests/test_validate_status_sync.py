@@ -226,6 +226,28 @@ Rule: a distinct note with an extending ID.
         result = self.run_validator()
         self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
 
+    def test_illegal_question_status_fails(self):
+        self.write(
+            "questions/Q-096.md",
+            """---
+id: "Q-096"
+title: "Illegal status"
+type: "question"
+status: "superseded"
+tags: ["spec/question"]
+---
+
+# Q-096 — Illegal status
+
+Question: sample question text.
+Status: superseded
+""",
+        )
+        result = self.run_validator()
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn("Invalid status", result.stdout + result.stderr)
+        self.assertIn("Q-096", result.stdout + result.stderr)
+
     def test_self_link_in_related_fails(self):
         self.write(
             "rules/RULE-092.md",
