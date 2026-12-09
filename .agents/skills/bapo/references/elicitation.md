@@ -41,7 +41,7 @@ A behavior question names the actor, the initial condition, a concrete scenario,
 
 Style rules (one idea per question; the decision being asked must be unambiguous):
 
-- One question asks one main idea.
+- One question asks one decision — one main idea. If a second decision surfaces while you are asking one, park it explicitly — "I will ask that right after" — and ask it in the next turn; never bridge two decisions with "and" in one stem.
 - Actor, condition, and outcome are explicit — never implied.
 - Negation and scope are preserved exactly: "only before processing", "never auto-assign", "except managers".
 - No vague quantifiers: no "some", "etc.", "and so on" in a question that expects a decision.
