@@ -18,7 +18,7 @@ IGNORE = shutil.ignore_patterns(".DS_Store", "__pycache__")
 
 POINTER = """
 For product definition and requirement changes, read contract/AGENTS.md
-and follow the project-root skill at .agents/skills/product-contract/SKILL.md.
+and follow the project-root skill at .agents/skills/bapo/SKILL.md.
 For development or testing, read the relevant approved contract notes;
 do not restart full brainstorming.
 """
@@ -48,7 +48,7 @@ def main() -> None:
         refuse(f"{agents_dst} already exists")
 
     agents_md = target / "AGENTS.md"
-    MARKER = "product-contract/SKILL.md"
+    MARKER = "bapo/SKILL.md"
     if agents_md.exists():
         existing = agents_md.read_text(encoding="utf-8")
         if MARKER in existing:

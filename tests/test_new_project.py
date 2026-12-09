@@ -10,7 +10,7 @@ from pathlib import Path
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
 SCRIPT = REPO_ROOT / "scripts" / "new-project.py"
-MARKER = ".agents/skills/product-contract/SKILL.md"
+MARKER = ".agents/skills/bapo/SKILL.md"
 
 
 def run_script(target, *args):
@@ -32,7 +32,7 @@ class NewProjectTests(unittest.TestCase):
         self.assertEqual(result.returncode, 0, result.stderr)
         self.assertTrue((self.tmp / "contract" / "Home.md").is_file())
         self.assertTrue(
-            (self.tmp / ".agents" / "skills" / "product-contract" / "SKILL.md").is_file()
+            (self.tmp / ".agents" / "skills" / "bapo" / "SKILL.md").is_file()
         )
         junk = [p.name for p in self.tmp.rglob(".DS_Store")]
         self.assertEqual(junk, [])
@@ -59,7 +59,7 @@ class NewProjectTests(unittest.TestCase):
         tmp_b = Path(tempfile.mkdtemp(prefix="new-project-test-"))
         self.addCleanup(shutil.rmtree, tmp_b, ignore_errors=True)
         agents_md_b = tmp_b / "AGENTS.md"
-        original = "# My Project\nSkill pointer: .agents/skills/product-contract/SKILL.md\n"
+        original = "# My Project\nSkill pointer: .agents/skills/bapo/SKILL.md\n"
         agents_md_b.write_text(original)
         result = run_script(tmp_b)
         self.assertEqual(result.returncode, 0, result.stderr)
