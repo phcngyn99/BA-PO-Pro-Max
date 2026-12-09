@@ -5,7 +5,7 @@ description: Develop and maintain a linked product specification through collabo
 
 # Product contract discussion
 
-This skill lives inside the contract it supports. Read `../../AGENTS.md` relative to this file, then `../../Home.md` and relevant ID notes. Those documents govern authority and maintenance; this workflow does not override them.
+This skill supports a product contract. Read `contract/AGENTS.md` at the project root, then `contract/Home.md` and relevant ID notes. Those documents govern authority and maintenance; this workflow does not override them. When no `contract/` folder exists yet, follow the start-or-resume rules below to create one from the template.
 
 ## Start or resume
 
