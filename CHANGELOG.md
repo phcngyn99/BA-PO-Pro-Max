@@ -6,6 +6,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+### Added
+
+- `scripts/update-skill.py TARGET` refreshes a provisioned project's `.agents/skills/bapo/` from the source repository — refuses when the target has local customizations (content the source lacks) unless `--force`, `--check` writes nothing, and runs the target's contract validator afterwards.
+
 ## [0.4.0] — 2026-12-11
 
 ### Added
