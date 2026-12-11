@@ -38,8 +38,8 @@ BAPO's own specification is under construction; this vault holds real decisions 
 
 - Current scope and intended next activity: recording BAPO's own capabilities as approved rules; next, the remaining feature decisions (help, sync) and the product's objective/users still need their own notes.
 - Outcome and reason: paused — the consult rule is recorded; the session's remaining work (skill text, docs, eval) is repository maintenance, not discovery.
-- Applicable decisions and affected IDs: [[rules/RULE-001]] (name-mention and `bapo ask` answer from the contract by default, mode chosen from the grounding; approved, implemented).
-- Remaining gaps and blockers: the consult rule's Related links still point at template placeholders; the objective/users/outcome of BAPO as a product are undefined in this vault.
+- Applicable decisions and affected IDs: [[rules/RULE-001]] (name-mention and `bapo ask` answer from the contract by default, mode chosen from the grounding; approved, implemented); [[rules/RULE-002]] (decision questions follow a three-part reply format: question, step table, 30-second explanation; approved, implemented).
+- Remaining gaps and blockers: help and sync are skill policy but not yet recorded as their own rules; the objective/users/outcome of BAPO as a product are undefined in this vault; some rules' Related links still point at template placeholders.
 - Next evidence source/action and reason to resume: a `bapo add` session for the next capability decision; resume from this handoff, not from chat memory.
 
 Reuse applicable confirmed knowledge. Review changed assumptions and dependencies without restarting the full product interview.
