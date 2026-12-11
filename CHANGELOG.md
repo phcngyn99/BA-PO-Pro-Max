@@ -6,6 +6,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+## [0.4.0] — 2026-12-11
+
 ### Added
 
 - BAPO now dogfoods itself: the repository provisions its own `contract/` vault from the template, and the root `AGENTS.md` routes BAPO's own product-definition discussions through the same skill. The vault holds real decisions; template-to-contract reconciliation is forbidden by rule.
