@@ -38,7 +38,7 @@ Tell your AI agent what you want to build. BAPO helps it ask thoughtful question
 From this repository, run:
 
 ```bash
-python3 scripts/new-project.py /path/to/your-project
+python3 scripts/bapo.py new /path/to/your-project
 ```
 
 Then tell your agent inside that project:

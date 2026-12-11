@@ -18,7 +18,7 @@ The shipped skill is **bapo** — five documentation modes plus help and sync re
 ## Quick start
 
 ```bash
-python3 scripts/new-project.py /path/to/your-project
+python3 scripts/bapo.py new /path/to/your-project
 ```
 
 Then, inside the new project, tell your agent:
@@ -33,7 +33,7 @@ No script? Copy `contract-template/` to `contract/`, `.agents/` to the project r
 |---|---|
 | `contract-template/` | Obsidian-ready vault: terms, entities, states, rules, flows, questions — stable IDs, Bases tables, a Canvas map |
 | `.agents/skills/bapo/` | The skill: a lean workflow plus three reference files carrying the methodology |
-| `scripts/new-project.py` | Project provisioning, with `--dry-run` and overwrite protection |
+| `scripts/bapo.py` | One entry point: `new` provisions a project (`--dry-run`, overwrite protection); `update` refreshes the skill copy (`--check`, `--force`, customization guard) |
 | `scripts/validate.py` | Structural validator: IDs, YAML, wikilinks, Canvas targets; fails when a template placeholder survives beside real notes |
 | `tests/` · `docs/` | Test suite, design records, behavioral test reports |
 
