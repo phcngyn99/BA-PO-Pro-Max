@@ -45,7 +45,7 @@ Style rules (one idea per question; the decision being asked must be unambiguous
 When asking the human a decision question, structure the reply in three parts, in this order:
 
 1. **The question** — the decision, stated in one stem, per the style rules above.
-2. **The step table** — the concrete scenario as a numbered table (step · actor · action · state) ending at the decision point. Omit the table when the question needs no scenario. Use all four columns when each carries information; merge or drop a column when it would only repeat or stay empty — the table stays readable at a glance, and cell text stays a few words.
+2. **The step table** — the concrete scenario as a numbered table (step · actor · action · state) ending at the decision point. Omit the table when the question needs no scenario, and omit it when no recorded scenario exists to table — never invent steps to fill the format; state in one line why the table is absent when the question is about behavior. Use all four columns when each carries information; merge or drop a column when it would only repeat or stay empty — the table stays readable at a glance, and cell text stays a few words.
 3. **The explanation** — what the question asks and why the answer matters, in ASD-STE100 style: short sentences, one idea each, conditions and scope preserved; readable in about 30 seconds (roughly 100 words). It introduces no new decision; if a second decision surfaces, it is parked for the next turn.
 
 The format orders the reply; it does not change what may be asked. The one-decision rule, preserved negation, and terminology rules apply to every part, including the table and the explanation.
