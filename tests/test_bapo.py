@@ -1,10 +1,12 @@
 """Tests for scripts/bapo.py (new + update). Run from the repo root:
 python3 -m unittest discover -s tests -v
 """
+import os
 import shutil
 import subprocess
 import sys
 import tempfile
+import time
 import unittest
 from pathlib import Path
 
@@ -97,6 +99,8 @@ class UpdateTests(unittest.TestCase):
         skill = self.tmp / ".agents" / "skills" / "bapo" / "SKILL.md"
         text = skill.read_text(encoding="utf-8")
         skill.write_text(text.replace("## Modes\n", ""), encoding="utf-8")
+        old = time.time() - 3600
+        os.utime(skill, (old, old))
 
     def test_refreshes_stale_copy(self):
         self.make_stale()
@@ -134,6 +138,42 @@ class UpdateTests(unittest.TestCase):
         result = run_bapo("update", empty)
         self.assertNotEqual(result.returncode, 0)
         self.assertIn("provision first", result.stderr)
+
+    def test_prints_source_version(self):
+        result = run_bapo("update", self.tmp, "--check")
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertIn("Source version:", result.stdout)
+
+    def test_refuses_dirty_source(self):
+        dirty = REPO_ROOT / "_bapo_dirty_test_marker.tmp"
+        dirty.write_text("uncommitted\n", encoding="utf-8")
+        self.addCleanup(lambda: dirty.exists() and dirty.unlink())
+        self.make_stale()
+        result = run_bapo("update", self.tmp)
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn("uncommitted", result.stderr)
+        forced = run_bapo("update", self.tmp, "--force")
+        self.assertEqual(forced.returncode, 0, forced.stderr)
+
+    def test_refuses_recently_modified_target(self):
+        self.make_stale()  # differs from source, mtime set old
+        result = run_bapo("update", self.tmp)
+        self.assertEqual(result.returncode, 0, result.stderr)  # old mtime passes
+        self.make_stale()  # rewrite: content still differs, mtime is now
+        result = run_bapo("update", self.tmp)
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn("mid-edit", result.stderr)
+        forced = run_bapo("update", self.tmp, "--force")
+        self.assertEqual(forced.returncode, 0, forced.stderr)
+
+    def test_creates_backup_before_overwrite(self):
+        self.make_stale()
+        stale_text = (self.tmp / ".agents" / "skills" / "bapo" / "SKILL.md").read_text(encoding="utf-8")
+        result = run_bapo("update", self.tmp)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        backup = self.tmp / ".agents" / "skills" / ".bapo-prev" / "SKILL.md"
+        self.assertTrue(backup.is_file())
+        self.assertEqual(backup.read_text(encoding="utf-8"), stale_text)
 
 
 if __name__ == "__main__":
