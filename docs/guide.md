@@ -2,7 +2,7 @@
 
 A reusable product-contract workspace: an AI agent interviews you like an experienced business analyst, verifies shared understanding before recording anything, and keeps every confirmed decision in a linked specification a fresh agent can resume without your chat history.
 
-The shipped skill is **bapo** — five documentation modes plus a help reply:
+The shipped skill is **bapo** — five documentation modes plus help and sync replies:
 
 | Mode | Use |
 |---|---|
@@ -12,6 +12,7 @@ The shipped skill is **bapo** — five documentation modes plus a help reply:
 | `bapo add` | add a feature |
 | `bapo update` | change agreed behavior |
 | `bapo help` | show the modes and how to start — no discussion, nothing recorded |
+| `bapo sync` | re-load the agent's context from the contract — restate, correct, no writes |
 
 ## Quick start
 

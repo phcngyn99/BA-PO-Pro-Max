@@ -20,7 +20,9 @@ POINTER = """
 For product definition and requirement changes, read contract/AGENTS.md
 and follow the project-root skill at .agents/skills/bapo/SKILL.md.
 For development or testing, read the relevant approved contract notes;
-do not restart full brainstorming.
+do not restart full brainstorming. Re-read the affected notes from disk
+in the same turn as your first implementation edit; an earlier read in
+this session does not ground the work.
 """
 
 
