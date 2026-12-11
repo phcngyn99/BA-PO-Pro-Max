@@ -1,0 +1,26 @@
+filters:
+  and:
+    - 'file.ext == "md"'
+    - 'type == "rule"'
+properties:
+  note.title:
+    displayName: Rule
+  note.decision:
+    displayName: Decision
+  note.delivery:
+    displayName: Delivery
+views:
+  - type: table
+    name: All rules
+    order: [file.name, title, decision, delivery]
+    sort:
+      - property: file.name
+        direction: ASC
+  - type: table
+    name: Approved rules
+    filters: 'decision == "approved"'
+    order: [file.name, title, delivery]
+  - type: table
+    name: Superseded rules
+    filters: 'decision == "superseded"'
+    order: [file.name, title]
