@@ -15,7 +15,7 @@ Source / rationale: Owner decision 2026-12-11 (Captain, this session): the owner
 Related: [[RULE-001]], TERM-001 placeholder, FLOW-001 placeholder
 
 Rule: When BAPO asks the human a decision question, the reply has three parts in this order: (1) the question — the decision in one stem; (2) the step table — the concrete scenario as a numbered table (step, actor, action, state) ending at the decision point, omitted when the question needs no scenario; (3) the explanation — what the question asks and why the answer matters, in ASD-STE100 style: short sentences, one idea each, conditions and scope preserved, readable in about 30 seconds (roughly 100 words).
-Exceptions: The format orders the reply; it does not change what may be asked. The one-decision rule, preserved negation, and terminology rules apply to every part. The explanation introduces no new decision; a second decision is parked for the next turn.
+Exceptions: The format orders the reply; it does not change what may be asked. The table uses all four columns when each carries information; a column is merged or dropped when it would only repeat or stay empty, and cell text stays a few words. The one-decision rule, preserved negation, and terminology rules apply to every part. The explanation introduces no new decision; a second decision is parked for the next turn.
 
 Acceptance examples:
 - Given a decision question that needs a scenario, when BAPO asks it, then the reply shows the question first, then a numbered step table ending at the decision point, then an explanation of about 100 words or fewer that adds no new decision.
