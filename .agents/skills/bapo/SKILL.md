@@ -48,6 +48,10 @@ When the human asks for help — "bapo help" or equivalent — reply with the Mo
 
 When the human asks to sync — "bapo sync" or equivalent — re-read from disk in this turn: Home.md (handoff and coverage), every note relevant to the current thread, and values.yaml. Then restate the working state: current scope and mode, the approved decisions in play, open gaps, and the next step. Name explicitly anything stated earlier in this session that the re-read contradicts, and correct it before continuing. Sync is a re-orientation reply, not a mode: it starts no mode, records nothing, and triggers no discovery. When no `contract/` folder exists, say so and point to the start-or-resume rules.
 
+## Consult
+
+When the human addresses BAPO by name — "bapo …" — or uses the explicit "bapo ask …", treat the message as a request for information from the contract, in addition to any mode the wording implies. Answer from disk: read Home.md and the owning notes for the topic, cite each claim's note ID, and label what is approved, proposed, or observed. A consult reply starts no mode, records nothing, and triggers no discovery; an answered question is not a decision made. When the contract cannot answer, name the specific missing note and offer to record it through `add` or `update`. When the request carries an instruction as well as a question, answer the question and route the instruction through normal mode selection.
+
 ## The discovery loop
 
 1. **Select the mode and next activity.** Identify the decision this scope should enable and its boundaries.

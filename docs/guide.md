@@ -13,6 +13,7 @@ The shipped skill is **bapo** — five documentation modes plus help and sync re
 | `bapo update` | change agreed behavior |
 | `bapo help` | show the modes and how to start — no discussion, nothing recorded |
 | `bapo sync` | re-load the agent's context from the contract — restate, correct, no writes |
+| `bapo ask` | ask the contract a question — cited answer from disk, read-only |
 
 ## Quick start
 
