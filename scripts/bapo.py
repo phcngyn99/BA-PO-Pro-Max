@@ -10,16 +10,25 @@ then points <TARGET>/AGENTS.md at both.
 
 update copies .agents/skills/bapo/ from this repository into
 <TARGET>/.agents/skills/bapo/ so provisioned projects track the tagged skill
-version. A target file is treated as locally customized when it contains
-content the source does not have (or adds a file the source lacks); the update
-refuses in that case unless --force. --check reports the plan and writes
-nothing. The target's contract/ is never touched; when it exists, its
+version. Preflight checks, in order:
+
+- prints the source version (nearest tag or untyped HEAD);
+- refuses when the source repository has uncommitted changes (--force overrides);
+- refuses when a target skill file differs from the source and was modified
+  in the last 5 minutes — an agent session may be mid-edit (--force overrides);
+- refuses when a target file contains content the source does not have (or
+  adds a file the source lacks) — local customizations (--force overrides).
+
+--check reports the plan and writes nothing. On a real update, the previous
+skill copy is backed up to <TARGET>/.agents/skills/.bapo-prev/ before the
+overwrite. The target's contract/ is never touched; when it exists, its
 structural validator runs afterwards as a read-only confirmation.
 """
 import argparse
 import shutil
 import subprocess
 import sys
+import time
 from pathlib import Path
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
@@ -44,6 +53,43 @@ def refuse(reason: str) -> None:
     print(f"Refusing: {reason}", file=sys.stderr)
     print("Nothing was changed.", file=sys.stderr)
     sys.exit(1)
+
+
+def source_version() -> str:
+    try:
+        describe = subprocess.run(
+            ["git", "-C", str(REPO_ROOT), "describe", "--tags"],
+            capture_output=True, text=True,
+        )
+        if describe.returncode == 0:
+            return describe.stdout.strip()
+        head = subprocess.run(
+            ["git", "-C", str(REPO_ROOT), "rev-parse", "--short", "HEAD"],
+            capture_output=True, text=True,
+        )
+        return f"untagged {head.stdout.strip()}" if head.returncode == 0 else "unknown"
+    except OSError:
+        return "unknown"
+
+
+def source_is_dirty() -> bool:
+    result = subprocess.run(
+        ["git", "-C", str(REPO_ROOT), "status", "--porcelain"],
+        capture_output=True, text=True,
+    )
+    return result.returncode == 0 and bool(result.stdout.strip())
+
+
+def differing_files(target: Path) -> list[Path]:
+    return [
+        path.relative_to(target)
+        for path in sorted(target.rglob("*"))
+        if path.is_file()
+        and path.name != ".DS_Store"
+        and (not (SOURCE_SKILL / path.relative_to(target)).exists()
+             or path.read_bytes() != (SOURCE_SKILL / path.relative_to(target)).read_bytes())
+    ]
+
 
 
 def cmd_new(args: argparse.Namespace) -> None:
@@ -121,9 +167,32 @@ def cmd_update(args: argparse.Namespace) -> None:
     if not SOURCE_SKILL.is_dir():
         refuse(f"source skill not found at {SOURCE_SKILL}")
 
-    target = Path(args.target).resolve() / ".agents" / "skills" / "bapo"
+    version = source_version()
+    print(f"Source version: {version}")
+
+    if not args.force and source_is_dirty():
+        refuse(
+            "the source repository has uncommitted changes — you would ship "
+            "uncommitted state; commit and push (or tag) first, or pass --force"
+        )
+
+    project = Path(args.target).resolve()
+    target = project / ".agents" / "skills" / "bapo"
     if not target.is_dir():
         refuse(f"{target} does not exist — provision first with: bapo.py new {args.target}")
+
+    changed = differing_files(target)
+    if not args.force and changed:
+        recent = [
+            rel for rel in changed
+            if time.time() - (project / ".agents" / "skills" / "bapo" / rel).stat().st_mtime < 300
+        ]
+        if recent:
+            names = ", ".join(str(rel) for rel in recent[:3])
+            refuse(
+                f"{names} modified within the last 5 minutes — an agent session "
+                "may be mid-edit; pass --force to override"
+            )
 
     flagged = local_customizations(target)
     if flagged:
@@ -135,11 +204,17 @@ def cmd_update(args: argparse.Namespace) -> None:
         print("--force given: they will be overwritten.")
 
     if args.check:
-        print(f"Check only. {target} would be refreshed from {SOURCE_SKILL}.")
+        print(f"Check only. {target} would be refreshed from {SOURCE_SKILL} ({version}).")
         return
 
+    backup = project / ".agents" / "skills" / ".bapo-prev"
+    if backup.exists():
+        shutil.rmtree(backup)
+    shutil.copytree(target, backup, ignore=IGNORE)
+    print(f"Previous skill copy backed up to {backup}.")
+
     shutil.copytree(SOURCE_SKILL, target, dirs_exist_ok=True, ignore=IGNORE)
-    print(f"Updated {target} from the source repository.")
+    print(f"Updated {target} from the source repository ({version}).")
 
     contract = target.parent.parent.parent / "contract"
     validator = contract / "scripts" / "validate.py"
