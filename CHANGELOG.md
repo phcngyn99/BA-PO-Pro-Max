@@ -8,7 +8,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Added
 
-- `scripts/update-skill.py TARGET` refreshes a provisioned project's `.agents/skills/bapo/` from the source repository — refuses when the target has local customizations (content the source lacks) unless `--force`, `--check` writes nothing, and runs the target's contract validator afterwards.
+- `scripts/bapo.py` — one entry point: `new TARGET [--dry-run]` provisions a project (contract copy, skill copy, AGENTS.md pointer); `update TARGET [--check] [--force]` refreshes a provisioned project's `.agents/skills/bapo/` from the source repository — refuses when the target has local customizations (content the source lacks) unless `--force`, `--check` writes nothing, and runs the target's contract validator afterwards. Replaces `scripts/new-project.py` and `scripts/update-skill.py`.
 
 ## [0.4.0] — 2026-12-11
 
