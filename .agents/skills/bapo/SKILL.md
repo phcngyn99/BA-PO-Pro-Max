@@ -40,6 +40,10 @@ Implementation and testing requests are outside this skill: the contract's AGENT
 
 When a contract does not exist and the user requests product definition, copy the available contract-template into `contract/` without overwriting an existing folder, and add a root AGENTS.md pointer if absent. Template example notes are placeholders, not product decisions; replace them as real definitions arrive.
 
+## Help
+
+When the human asks for help — "bapo help" or equivalent — reply with the Modes table above, one sentence that help starts no mode and records nothing, and the pointer to `contract/AGENTS.md` and the start-or-resume rules for beginning. Help is informational only: it triggers no discovery, writes nothing, and a request that follows it proceeds normally.
+
 ## The discovery loop
 
 1. **Select the mode and next activity.** Identify the decision this scope should enable and its boundaries.
