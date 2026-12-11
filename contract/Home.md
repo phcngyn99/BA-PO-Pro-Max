@@ -38,7 +38,7 @@ BAPO's own specification is under construction; this vault holds real decisions 
 
 - Current scope and intended next activity: recording BAPO's own capabilities as approved rules; next, the remaining feature decisions (help, sync) and the product's objective/users still need their own notes.
 - Outcome and reason: paused — the consult rule is recorded; the session's remaining work (skill text, docs, eval) is repository maintenance, not discovery.
-- Applicable decisions and affected IDs: [[rules/RULE-001]] (name-mention and `bapo ask` get read-only consult replies; approved, implemented).
+- Applicable decisions and affected IDs: [[rules/RULE-001]] (name-mention and `bapo ask` answer from the contract by default, mode chosen from the grounding; approved, implemented).
 - Remaining gaps and blockers: the consult rule's Related links still point at template placeholders; the objective/users/outcome of BAPO as a product are undefined in this vault.
 - Next evidence source/action and reason to resume: a `bapo add` session for the next capability decision; resume from this handoff, not from chat memory.
 

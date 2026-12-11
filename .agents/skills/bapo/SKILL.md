@@ -50,7 +50,7 @@ When the human asks to sync — "bapo sync" or equivalent — re-read from disk 
 
 ## Consult
 
-When the human addresses BAPO by name — "bapo …" — or uses the explicit "bapo ask …", treat the message as a request for information from the contract, in addition to any mode the wording implies. Answer from disk: read Home.md and the owning notes for the topic, cite each claim's note ID, and label what is approved, proposed, or observed. A consult reply starts no mode, records nothing, and triggers no discovery; an answered question is not a decision made. When the contract cannot answer, name the specific missing note and offer to record it through `add` or `update`. When the request carries an instruction as well as a question, answer the question and route the instruction through normal mode selection.
+When the human addresses BAPO by name — "bapo …" — or uses the explicit "bapo ask …", answering from the contract is the default behavior, and mode selection follows from that grounding: read Home.md and the owning notes for the topic from disk, cite each claim's note ID, and label what is approved, proposed, or observed. From that grounding, choose the mode the request needs — `add` or `update` when the human asks to record or change something, `resume` when continuing a recorded scope — and state the choice in one sentence; a pure question needs no mode. A consult reply records nothing and triggers no discovery by itself; an answered question is not a decision made. When the contract cannot answer, name the specific missing note and offer to record it.
 
 ## The discovery loop
 
