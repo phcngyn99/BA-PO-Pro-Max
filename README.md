@@ -28,6 +28,7 @@ Tell your AI agent what you want to build. BAPO helps it ask thoughtful question
 | `bapo add` | add a feature |
 | `bapo update` | change agreed behavior |
 | `bapo help` | show the modes and how to start — no discussion, nothing recorded |
+| `bapo sync` | re-load the agent's context from the contract — restate, correct, no writes |
 
 <a id="start-a-conversation"></a>
 

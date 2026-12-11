@@ -42,7 +42,11 @@ When a contract does not exist and the user requests product definition, copy th
 
 ## Help
 
-When the human asks for help — "bapo help" or equivalent — reply with the Modes table above, one sentence that help starts no mode and records nothing, and the pointer to `contract/AGENTS.md` and the start-or-resume rules for beginning. Help is informational only: it triggers no discovery, writes nothing, and a request that follows it proceeds normally.
+When the human asks for help — "bapo help" or equivalent — reply with the Modes table above, one sentence that help starts no mode and records nothing, and the pointer to `contract/AGENTS.md` and the start-or-resume rules for beginning. Help is informational only: it triggers no discovery, writes nothing, and a request that follows it proceeds normally. The same class includes `bapo sync` — see the Sync section below.
+
+## Sync
+
+When the human asks to sync — "bapo sync" or equivalent — re-read from disk in this turn: Home.md (handoff and coverage), every note relevant to the current thread, and values.yaml. Then restate the working state: current scope and mode, the approved decisions in play, open gaps, and the next step. Name explicitly anything stated earlier in this session that the re-read contradicts, and correct it before continuing. Sync is a re-orientation reply, not a mode: it starts no mode, records nothing, and triggers no discovery. When no `contract/` folder exists, say so and point to the start-or-resume rules.
 
 ## The discovery loop
 
