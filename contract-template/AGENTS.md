@@ -43,7 +43,7 @@ This folder is the shared product specification for humans and AI agents. The ow
 
 ## Develop and test
 
-- Before implementation, identify the affected approved rule IDs and acceptance examples. Follow repo development and verification instructions.
+- Before implementation, identify the affected approved rule IDs and acceptance examples, and re-read them from disk in the same turn as the first implementation edit; an earlier read in this session, however recent, does not ground the work. Follow repo development and verification instructions.
 - Block only work dependent on unresolved decisions. Do not implement proposed behavior without authorization.
 - Test acceptance examples and relevant boundaries. Link test evidence to rule IDs. Never label behavior verified solely because a test file exists or was previously green.
 - Report documentation, implementation and verification gaps separately. Updating this specification does not itself authorize product code changes, merges or deployment.
