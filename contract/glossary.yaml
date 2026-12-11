@@ -1,0 +1,6 @@
+# Compatibility pointer only; term notes are authoritative.
+schema_version: 2
+project: "<project name>"
+terms_path: terms
+index: glossary.md
+values: {}

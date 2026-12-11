@@ -8,6 +8,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Added
 
+- BAPO now dogfoods itself: the repository provisions its own `contract/` vault from the template, and the root `AGENTS.md` routes BAPO's own product-definition discussions through the same skill. The vault holds real decisions; template-to-contract reconciliation is forbidden by rule.
 - `bapo help` reply: asking "bapo help" shows the modes table and the starting pointers — starts no mode, records nothing (eval cycle 21, zero defects).
 - `bapo sync` reply: asking "bapo sync" makes the agent re-read Home.md, thread-relevant notes and values.yaml from disk in the same turn, restate the working state, and explicitly correct anything it earlier stated that the re-read contradicts — a guard against long-session drift and hallucinated "per the contract" claims (eval cycle 22, zero defects).
 - `scripts/new-project.py` provisioning script with unittest coverage.
