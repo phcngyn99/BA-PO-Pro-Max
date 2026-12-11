@@ -159,7 +159,11 @@ class UpdateTests(unittest.TestCase):
         self.make_stale()  # differs from source, mtime set old
         result = run_bapo("update", self.tmp)
         self.assertEqual(result.returncode, 0, result.stderr)  # old mtime passes
-        self.make_stale()  # rewrite: content still differs, mtime is now
+        skill = self.tmp / ".agents" / "skills" / "bapo" / "SKILL.md"
+        skill.write_text(
+            skill.read_text(encoding="utf-8").replace("## Modes\n", ""),
+            encoding="utf-8",
+        )  # differs from source, mtime is now
         result = run_bapo("update", self.tmp)
         self.assertNotEqual(result.returncode, 0)
         self.assertIn("mid-edit", result.stderr)
